@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact | Scale St.</title>
 <meta name="description" content="Tell Scale St. what is on your list. We help rural hospital and clinic leaders stay on top of every project.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://scalestreet.com/contact">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scale St.">
@@ -63,7 +64,7 @@ ul, ol { padding: 0; list-style: none; }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
 h2 { font-weight: 900; font-size: clamp(2.3rem, 7vw, 5rem); line-height: 1.02; letter-spacing: -0.025em; }
 .hl { display: inline-block; margin-top: 0.14em; padding: 0.03em 0.16em 0.09em; border-radius: 0.07em; background: var(--blue); color: var(--on-blue); line-height: 0.92; white-space: nowrap; }
-main > section:not(.hero):not(.close) { border-top: 1.5px solid var(--ink); }
+main > section:not(.hero) { border-top: 1.5px solid var(--ink); }
 h3 { font-weight: 800; font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.01em; }
 a { color: var(--blue); }
 a:hover { color: var(--blue-hover); }
@@ -108,7 +109,15 @@ button { font: inherit; color: inherit; }
 .nav a, .signin { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; color: var(--ink); font-size: 0.9375rem; font-weight: 500; text-decoration: none; }
 .nav a:hover { background: var(--tint); color: var(--ink); }
 .signin { color: var(--blue); font-weight: 600; }
-.top-cta { display: flex; align-items: center; gap: 6px; }
+.top-cta { display: flex; align-items: center; gap: 8px; }
+/* Client login has no address yet, so it is a button that leads nowhere: it does not lift or take a pointer until build.py gives it one (CLIENT_LOGIN_URL) */
+.login:not([href]) { cursor: default; }
+.login:not([href]):hover { transform: none; box-shadow: none; }
+.lg-n { display: none; }
+/* the wordmark in the header: 183 wide where there is room, and as wide as the buttons leave it on a phone */
+.top .logo svg { width: 183px; height: auto; aspect-ratio: 135 / 28; }
+@media (max-width: 479px) { .top-in { column-gap: 12px; } .top-cta { gap: 6px; } .top .btn.sm { padding: 0 13px; } .top .logo svg { width: min(183px, calc(100vw - 264px)); } }
+@media (max-width: 389px) { .lg-w { display: none; } .lg-n { display: inline; } .top .logo svg { width: max(108px, min(183px, calc(100vw - 222px))); } }
 @media (max-width: 880px) { .nav, .signin { display: none; } }
 
 /* ---------- hero ---------- */
@@ -120,7 +129,7 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .hero h1 { margin-bottom: 0.1em; }
 .mark { display: inline-block; margin-left: -0.05em; padding: 0.03em 0.16em 0.09em; border-radius: 0.07em; background: var(--blue); color: var(--on-blue); transform: rotate(-5deg); transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden; transition: transform .9s var(--ease) .55s; }
 .hero[data-state="sorted"] .mark { transform: rotate(0deg); }
-.hero .lede { max-width: 34rem; text-wrap: balance; }
+.hero .lede { text-wrap: balance; font-weight: 700; color: var(--ink); }
 
 .lot-head { position: relative; z-index: 3; display: flex; align-items: center; gap: 8px 10px; margin-top: clamp(6px, 1vw, 14px); }
 .hint { display: inline-flex; align-items: center; gap: 4px; flex: none; color: var(--blue); pointer-events: none; transition: opacity .4s; animation: nudge 1.8s ease-in-out infinite; }
@@ -144,7 +153,6 @@ h1 .ln:last-child { margin-top: 0.2em; }
 
 @media (min-width: 760px) {
   h1 { font-size: clamp(3.5rem, 7.4vw, 7.25rem); }
-  .hero .lede { max-width: min(34rem, 60%); }
   .lot { height: 290px; --k: 0.72; }
   .street { left: calc(var(--c) * 25%); top: 0; width: 25%; height: 100%; }
   .thing { left: var(--mx); top: calc(var(--my) * var(--k)); max-width: none; padding: 9px 13px; font-size: 0.9375rem; }
@@ -267,6 +275,35 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .plates strong { font: 900 1.4rem/1.1 var(--display); }
 .plates span { color: var(--body); font-size: 0.9375rem; line-height: 1.4; }
 
+/* ---------- AI ---------- */
+.ask { container-type: inline-size; margin: 0 8px 8px 0; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 8px 8px 0 var(--blue); }
+.ask-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: clamp(18px, 3vw, 28px) clamp(18px, 3vw, 32px) 0; }
+.ask-k { font: 400 0.75rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ask-body { padding: 8px clamp(18px, 3vw, 32px) clamp(20px, 3vw, 30px); }
+.ask-line { min-height: 2.24em; font: 900 clamp(1.5rem, 3.6vw, 2.6rem)/1.12 var(--display); letter-spacing: -0.015em; }
+.caret { display: inline-block; width: 0.34em; height: 0.86em; margin-left: 0.1em; vertical-align: -0.08em; border-radius: 2px; background: var(--blue); animation: blink 1.05s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.ask-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 16px clamp(18px, 3vw, 32px) clamp(18px, 3vw, 24px); border-top: 1px solid var(--line); }
+.ask-pick .ask-k { flex: none; margin-right: 6px; white-space: nowrap; }
+.pick { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--paper); color: var(--ink); font: 600 0.9375rem/1.2 var(--text); white-space: nowrap; cursor: pointer; }
+.pick svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pick svg path { opacity: 0; }
+.pick.done svg path { opacity: 1; }
+.pick.done { background: var(--tint); }
+.pick[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+.pick:hover { box-shadow: 3px 3px 0 var(--blue); }
+.pick[aria-pressed="true"]:hover { box-shadow: 3px 3px 0 var(--ink); }
+/* the five sit on one line wherever the box is wide enough to hold them, a little tighter in a narrower box */
+@container (min-width: 750px) { .ask-pick { flex-wrap: nowrap; } }
+@container (min-width: 750px) and (max-width: 814px) { .ask-pick { gap: 8px; } .ask-pick .ask-k { margin-right: 2px; } .pick { padding: 0 12px; font-size: 0.875rem; } }
+.ai-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px); margin-top: clamp(40px, 5vw, 60px); }
+.ai-how li { display: flex; flex-direction: column; gap: 6px; padding-block: 16px; border-top: 2px solid var(--ink); }
+.ai-how h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.15; }
+.ai-how p { color: var(--body); font-size: 1rem; }
+@media (min-width: 640px) { .ask-line { min-height: 1.12em; } }
+@media (max-width: 759px) { .ai-how { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+
 /* ---------- RHTP ---------- */
 .hwy-wrap { flex: 0 1 400px; padding-bottom: 54px; position: relative; }
 .hwy-wrap::before, .hwy-wrap::after { content: ""; position: absolute; bottom: 0; width: 10px; height: 60px; background: var(--ink); }
@@ -293,6 +330,8 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .crew.teamrow { gap: 12px clamp(12px, 2vw, 24px); max-width: 420px; }
 .crew.teamrow svg { max-width: 64px; stroke: var(--blue); }
 .crew.teamrow span { font-size: 0.95rem; }
+.who-block { container-type: inline-size; }
+@container (min-width: 520px) { .crew.teamrow { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 620px; } }
 .portrait img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; box-shadow: 8px 8px 0 var(--blue); }
 .adv-copy { flex: 1 1 320px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .adv-copy .lede { max-width: 36rem; }
@@ -306,13 +345,11 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .quote cite { font: 400 0.75rem/1.4 var(--mono); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 
 /* ---------- close ---------- */
-.close { position: relative; overflow: hidden; background: var(--blue); color: var(--on-blue); padding-bottom: calc(clamp(120px, 15.3vw, 320px) + clamp(8px, 2vw, 28px)); }
-.close .land { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(120px, 15.3vw, 320px); fill: var(--blue); stroke: var(--on-blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.72; pointer-events: none; }
-.close .land * { vector-effect: non-scaling-stroke; }
-.close .land .nofill { fill: none; }
-.close .land .hair { stroke-width: 1.25; }
-.close .land .fillonly { stroke: none; }
-.close-in { position: relative; z-index: 1; }
+/* the blue is a box inside the page's width, not a band across it: the words and button above, the countryside along its foot */
+.close-box { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: var(--blue); color: var(--on-blue); }
+/* the drawing along the box's foot is his picture (countryside-town.png): white lines on nothing, so the blue shows through */
+.close .land { order: 2; display: block; width: 100%; max-width: none; height: auto; aspect-ratio: 2000 / 350; min-height: 104px; object-fit: cover; object-position: 50% 100%; opacity: 0.9; pointer-events: none; user-select: none; }
+.close-in { position: relative; z-index: 1; order: 1; padding: clamp(28px, 5.5vw, 72px) clamp(18px, 4.5vw, 60px) clamp(16px, 2.5vw, 32px); }
 .close-in { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px); container-type: inline-size; }
 .close-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 56px; }
 .close-top > div { min-width: 0; }
@@ -341,6 +378,9 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .jumble[data-state="mess"] .w12 { order: 2; rotate: 3deg; top: -0.02em; }
 .close-sort { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px 10px; }
 .close .hint { color: var(--on-blue); }
+/* in a narrow box the button starts at the left, under the words, so it and its arrow stay inside the blue */
+@media (max-width: 679px) { .close-sort { justify-content: flex-start; } }
+@container (max-width: 340px) { .close-sort { gap: 6px; } .close .btn.big { min-height: 56px; padding: 0 20px; font-size: 1.0625rem; } .close .hint svg { width: 40px; height: 19px; } .close .hint-txt { font-size: 1.35rem; } }
 @media (min-width: 680px) { .close-sort { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 14px; } .close-sort .btn { grid-column: 2; } .close .hint { grid-column: 3; justify-self: start; } }
 .cform { display: flex; flex-direction: column; gap: 20px; max-width: 46rem; }
 .cf-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -371,7 +411,67 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .news input { flex: 1 1 200px; min-width: 0; min-height: 52px; padding: 0 20px; border: 1.5px solid var(--on-blue); border-radius: 999px; background: var(--paper); color: var(--ink); font: 400 1rem var(--text); }
 .news .msg { min-height: 1.4em; font-size: 0.875rem; color: var(--on-blue-soft); }
 
-.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 28px; font-size: 0.875rem; color: var(--muted); }
+/* ---------- pages of their own: RHTP and the apprenticeship ---------- */
+.page-head { padding-block: clamp(40px, 6vw, 84px) clamp(48px, 6vw, 80px); }
+.page-head h1 { font-size: clamp(2.5rem, 9vw, 6rem); line-height: 0.98; }
+.page-head .lede { max-width: 42rem; margin-top: clamp(18px, 2.4vw, 28px); }
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); margin-top: clamp(32px, 4.5vw, 56px); }
+.way { position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: clamp(18px, 2.4vw, 28px); padding-right: 84px; border-radius: 8px; background: var(--blue); color: var(--on-blue); text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.way:hover { color: var(--on-blue); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.way:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.way .ptag { color: var(--on-blue-soft); font: 500 0.75rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.way strong { font: 900 clamp(1.45rem, 3vw, 2.4rem)/1.05 var(--display); }
+.way .d { font-size: 1rem; line-height: 1.45; }
+.way .go { position: absolute; top: clamp(14px, 1.8vw, 20px); right: clamp(14px, 1.8vw, 20px); display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--on-blue); border-radius: 50%; }
+.way .go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.way:hover .go { background: var(--on-blue); color: var(--blue); }
+@media (max-width: 700px) { .ways { grid-template-columns: minmax(0, 1fr); } }
+.split.from-top { align-items: flex-start; }
+.offers { flex: 1 1 380px; }
+.rule { flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px; margin: 0 8px 8px 0; padding: clamp(20px, 2.8vw, 32px); border: 1.5px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 8px 8px 0 var(--blue); }
+.rule .k, .sub { font: 400 0.75rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.rule h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 900; }
+.rule p { color: var(--body); font-size: 1rem; }
+.sub { margin: clamp(44px, 5.5vw, 68px) 0 14px; }
+.ai-how.eg { margin-top: 0; }
+.how { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(16px, 2.4vw, 32px); counter-reset: step; }
+.how li { counter-increment: step; display: flex; flex-direction: column; gap: 6px; padding-block: 16px; border-top: 2px solid var(--ink); }
+.how li::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 4px; border: 1.5px solid var(--ink); border-radius: 6px; font: 700 1rem/1 var(--display); }
+.how h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.15; }
+.how p { color: var(--body); font-size: 1rem; }
+@media (max-width: 900px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .how { grid-template-columns: minmax(0, 1fr); } }
+.btn.after { margin-top: clamp(28px, 3.5vw, 40px); }
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px); }
+.qa { display: flex; flex-direction: column; gap: 8px; padding-block: 20px; border-top: 2px solid var(--ink); }
+.qa h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+.qa p { color: var(--body); font-size: 1rem; }
+@media (max-width: 800px) { .faq { grid-template-columns: minmax(0, 1fr); } }
+.fine { max-width: 46rem; margin-top: 28px; color: var(--muted); font-size: 0.875rem; }
+.fine a { color: inherit; }
+.cta-band .head { margin-bottom: clamp(24px, 3vw, 36px); }
+.first-card { display: inline-flex; align-items: center; gap: clamp(16px, 2.4vw, 28px); max-width: 100%; margin: 0 8px 8px 0; padding: clamp(20px, 2.8vw, 32px) clamp(24px, 4vw, 48px) clamp(20px, 2.8vw, 32px) clamp(20px, 2.8vw, 32px); border: 1.5px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 8px 8px 0 var(--blue); }
+.first-card svg { flex: none; width: clamp(64px, 9vw, 96px); height: auto; overflow: visible; fill: var(--paper); stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; }
+.first-card figcaption { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.first-card b { font: 900 clamp(1.9rem, 4vw, 3rem)/1 var(--display); letter-spacing: -0.015em; }
+.first-card span { font: 400 0.75rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.first-copy { flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; max-width: 40rem; }
+.crew.six { max-width: 560px; }
+@media (min-width: 860px) { .crew.six { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: none; } }
+.qa a { color: var(--blue); font-weight: 600; }
+.more-link { align-self: flex-start; margin-top: 14px; }
+
+/* the footer: the firm and what it does, three lists of links, and a legal line under a rule */
+footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
+.foot-main { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 56px); padding-block: clamp(40px, 5vw, 64px) clamp(28px, 4vw, 44px); }
+.foot-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.foot-brand p { max-width: 21rem; color: var(--body); font-size: 0.9375rem; line-height: 1.5; }
+.foot-h { margin-bottom: 4px; font: 400 0.75rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.foot-col a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 0.9375rem; font-weight: 500; line-height: 1.3; text-decoration: none; }
+.foot-col a[href]:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.foot-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 18px 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; }
+@media (max-width: 899px) { .foot-main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .foot-brand { grid-column: 1 / -1; } }
+@media (max-width: 559px) { .foot-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -390,6 +490,7 @@ h1 .ln:last-child { margin-top: 0.2em; }
   <div class="wrap top-in">
     <a class="logo" href="/" aria-label="Scale St. home"><svg width="135" height="28" aria-hidden="true"><use href="#wm"></use></svg></a>
     <div class="top-cta">
+      <a class="btn sm login"><span class="lg-w">Client login</span><span class="lg-n">Login</span></a>
       <a class="btn primary sm" href="/contact">Let&rsquo;s talk</a>
     </div>
   </div>
@@ -425,9 +526,44 @@ h1 .ln:last-child { margin-top: 0.2em; }
 </main>
 
 <footer>
-  <div class="wrap foot-in">
-    <svg width="96" height="20" role="img" aria-label="Scale St." style="color:#0a0a0a"><use href="#wm"></use></svg>
-    <span>Scale St. © 2026</span>
+  <div class="wrap">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <a class="logo" href="/" aria-label="Scale St. home"><svg width="120" height="25" aria-hidden="true"><use href="#wm"></use></svg></a>
+        <p>Advisory, projects and staffing for rural hospitals and clinics.</p>
+      </div>
+      <nav class="foot-col" aria-label="Services">
+        <p class="foot-h">Services</p>
+        <ul>
+          <li><a href="/#street">Monthly advisory</a></li>
+          <li><a href="/#street">Quick projects</a></li>
+          <li><a href="/#street">Larger initiatives</a></li>
+          <li><a href="/#street">Staffing</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="RHTP">
+        <p class="foot-h">RHTP</p>
+        <ul>
+          <li><a href="/rhtp">RHTP help</a></li>
+          <li><a href="/rhtp#micro">Micro-purchase activities</a></li>
+          <li><a href="/rhtp#rfp">RFP responses</a></li>
+          <li><a href="/rhtp#questions">RHTP questions</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Company">
+        <p class="foot-h">Company</p>
+        <ul>
+          <li><a href="/#advisor">Team</a></li>
+          <li><a href="/apprenticeship">Apprenticeship</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a class="foot-login">Client login</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Scale Street Solutions, LLC. All rights reserved.</span>
+      <span>Athens, Georgia</span>
+    </div>
   </div>
 </footer>
 </body>

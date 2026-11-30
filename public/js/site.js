@@ -53,6 +53,38 @@
     Array.prototype.forEach.call(words, function (w) { w.style.transition = ''; w.style.translate = ''; });
   });
 
+  /* the AI section: press a thing and the box types what you could ask. It plays through once when it first comes into view. */
+  var ask = $('ask');
+  if (ask) {
+    var askText = $('askText'), picks = ask.querySelectorAll('.pick'), askTimer = 0, auto = false;
+    var runAsk = function (i, then) {
+      clearTimeout(askTimer);
+      var b = picks[i], text = b.getAttribute('data-ask'), n = 0;
+      Array.prototype.forEach.call(picks, function (p) { p.setAttribute('aria-pressed', p === b ? 'true' : 'false'); });
+      if (reduce) { askText.textContent = text; b.classList.add('done'); return; }
+      ask.dataset.state = 'typing'; askText.textContent = '';
+      (function tick() {
+        askText.textContent = text.slice(0, ++n);
+        if (n < text.length) { askTimer = setTimeout(tick, 28); return; }
+        askTimer = setTimeout(function () {
+          ask.dataset.state = 'ready'; b.classList.add('done');
+          if (then) askTimer = setTimeout(then, 1300);
+        }, 450);
+      })();
+    };
+    Array.prototype.forEach.call(picks, function (p, i) { p.addEventListener('click', function () { auto = false; runAsk(i); }); });
+    if (!reduce && window.IntersectionObserver) {
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        io.disconnect(); auto = true;
+        Array.prototype.forEach.call(picks, function (p) { p.classList.remove('done'); });
+        var k = 0;
+        (function next() { if (!auto) return; var i = k++; runAsk(i, k < picks.length ? next : null); })();
+      }, { threshold: 0.6 });
+      io.observe(ask);
+    }
+  }
+
   /* the four options: pressing one shows its details under the steps; pressing it again hides them */
   var rungs = $('ladder').querySelectorAll('.rung');
   Array.prototype.forEach.call(rungs, function (r) {

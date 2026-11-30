@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scale St. | Helping you manage all the things</title>
-<meta name="description" content="Scale St. helps rural hospital and clinic leaders stay on top of every project, with monthly advisory, quick projects, larger initiatives and staffing.">
+<title>Scale St. | Rural hospital advisory, RHTP projects and staffing</title>
+<meta name="description" content="Scale St. helps rural hospital and clinic leaders stay on top of every project: monthly advisory, fixed-price quick projects, larger RHTP initiatives and staffing.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://scalestreet.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scale St.">
 <meta property="og:url" content="https://scalestreet.com/">
-<meta property="og:title" content="Scale St. | Helping you manage all the things">
-<meta property="og:description" content="Scale St. helps rural hospital and clinic leaders stay on top of every project, with monthly advisory, quick projects, larger initiatives and staffing.">
+<meta property="og:title" content="Scale St. | Rural hospital advisory, RHTP projects and staffing">
+<meta property="og:description" content="Scale St. helps rural hospital and clinic leaders stay on top of every project: monthly advisory, fixed-price quick projects, larger RHTP initiatives and staffing.">
 <meta property="og:image" content="https://scalestreet.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Scale St. | Helping you manage all the things">
-<meta name="twitter:description" content="Scale St. helps rural hospital and clinic leaders stay on top of every project, with monthly advisory, quick projects, larger initiatives and staffing.">
+<meta name="twitter:title" content="Scale St. | Rural hospital advisory, RHTP projects and staffing">
+<meta name="twitter:description" content="Scale St. helps rural hospital and clinic leaders stay on top of every project: monthly advisory, fixed-price quick projects, larger RHTP initiatives and staffing.">
 <meta name="twitter:image" content="https://scalestreet.com/og-image.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -63,7 +64,7 @@ ul, ol { padding: 0; list-style: none; }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
 h2 { font-weight: 900; font-size: clamp(2.3rem, 7vw, 5rem); line-height: 1.02; letter-spacing: -0.025em; }
 .hl { display: inline-block; margin-top: 0.14em; padding: 0.03em 0.16em 0.09em; border-radius: 0.07em; background: var(--blue); color: var(--on-blue); line-height: 0.92; white-space: nowrap; }
-main > section:not(.hero):not(.close) { border-top: 1.5px solid var(--ink); }
+main > section:not(.hero) { border-top: 1.5px solid var(--ink); }
 h3 { font-weight: 800; font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.01em; }
 a { color: var(--blue); }
 a:hover { color: var(--blue-hover); }
@@ -108,7 +109,15 @@ button { font: inherit; color: inherit; }
 .nav a, .signin { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; color: var(--ink); font-size: 0.9375rem; font-weight: 500; text-decoration: none; }
 .nav a:hover { background: var(--tint); color: var(--ink); }
 .signin { color: var(--blue); font-weight: 600; }
-.top-cta { display: flex; align-items: center; gap: 6px; }
+.top-cta { display: flex; align-items: center; gap: 8px; }
+/* Client login has no address yet, so it is a button that leads nowhere: it does not lift or take a pointer until build.py gives it one (CLIENT_LOGIN_URL) */
+.login:not([href]) { cursor: default; }
+.login:not([href]):hover { transform: none; box-shadow: none; }
+.lg-n { display: none; }
+/* the wordmark in the header: 183 wide where there is room, and as wide as the buttons leave it on a phone */
+.top .logo svg { width: 183px; height: auto; aspect-ratio: 135 / 28; }
+@media (max-width: 479px) { .top-in { column-gap: 12px; } .top-cta { gap: 6px; } .top .btn.sm { padding: 0 13px; } .top .logo svg { width: min(183px, calc(100vw - 264px)); } }
+@media (max-width: 389px) { .lg-w { display: none; } .lg-n { display: inline; } .top .logo svg { width: max(108px, min(183px, calc(100vw - 222px))); } }
 @media (max-width: 880px) { .nav, .signin { display: none; } }
 
 /* ---------- hero ---------- */
@@ -120,7 +129,7 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .hero h1 { margin-bottom: 0.1em; }
 .mark { display: inline-block; margin-left: -0.05em; padding: 0.03em 0.16em 0.09em; border-radius: 0.07em; background: var(--blue); color: var(--on-blue); transform: rotate(-5deg); transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden; transition: transform .9s var(--ease) .55s; }
 .hero[data-state="sorted"] .mark { transform: rotate(0deg); }
-.hero .lede { max-width: 34rem; text-wrap: balance; }
+.hero .lede { text-wrap: balance; font-weight: 700; color: var(--ink); }
 
 .lot-head { position: relative; z-index: 3; display: flex; align-items: center; gap: 8px 10px; margin-top: clamp(6px, 1vw, 14px); }
 .hint { display: inline-flex; align-items: center; gap: 4px; flex: none; color: var(--blue); pointer-events: none; transition: opacity .4s; animation: nudge 1.8s ease-in-out infinite; }
@@ -144,7 +153,6 @@ h1 .ln:last-child { margin-top: 0.2em; }
 
 @media (min-width: 760px) {
   h1 { font-size: clamp(3.5rem, 7.4vw, 7.25rem); }
-  .hero .lede { max-width: min(34rem, 60%); }
   .lot { height: 290px; --k: 0.72; }
   .street { left: calc(var(--c) * 25%); top: 0; width: 25%; height: 100%; }
   .thing { left: var(--mx); top: calc(var(--my) * var(--k)); max-width: none; padding: 9px 13px; font-size: 0.9375rem; }
@@ -267,6 +275,35 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .plates strong { font: 900 1.4rem/1.1 var(--display); }
 .plates span { color: var(--body); font-size: 0.9375rem; line-height: 1.4; }
 
+/* ---------- AI ---------- */
+.ask { container-type: inline-size; margin: 0 8px 8px 0; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 8px 8px 0 var(--blue); }
+.ask-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: clamp(18px, 3vw, 28px) clamp(18px, 3vw, 32px) 0; }
+.ask-k { font: 400 0.75rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ask-body { padding: 8px clamp(18px, 3vw, 32px) clamp(20px, 3vw, 30px); }
+.ask-line { min-height: 2.24em; font: 900 clamp(1.5rem, 3.6vw, 2.6rem)/1.12 var(--display); letter-spacing: -0.015em; }
+.caret { display: inline-block; width: 0.34em; height: 0.86em; margin-left: 0.1em; vertical-align: -0.08em; border-radius: 2px; background: var(--blue); animation: blink 1.05s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.ask-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 16px clamp(18px, 3vw, 32px) clamp(18px, 3vw, 24px); border-top: 1px solid var(--line); }
+.ask-pick .ask-k { flex: none; margin-right: 6px; white-space: nowrap; }
+.pick { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--paper); color: var(--ink); font: 600 0.9375rem/1.2 var(--text); white-space: nowrap; cursor: pointer; }
+.pick svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pick svg path { opacity: 0; }
+.pick.done svg path { opacity: 1; }
+.pick.done { background: var(--tint); }
+.pick[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+.pick:hover { box-shadow: 3px 3px 0 var(--blue); }
+.pick[aria-pressed="true"]:hover { box-shadow: 3px 3px 0 var(--ink); }
+/* the five sit on one line wherever the box is wide enough to hold them, a little tighter in a narrower box */
+@container (min-width: 750px) { .ask-pick { flex-wrap: nowrap; } }
+@container (min-width: 750px) and (max-width: 814px) { .ask-pick { gap: 8px; } .ask-pick .ask-k { margin-right: 2px; } .pick { padding: 0 12px; font-size: 0.875rem; } }
+.ai-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px); margin-top: clamp(40px, 5vw, 60px); }
+.ai-how li { display: flex; flex-direction: column; gap: 6px; padding-block: 16px; border-top: 2px solid var(--ink); }
+.ai-how h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.15; }
+.ai-how p { color: var(--body); font-size: 1rem; }
+@media (min-width: 640px) { .ask-line { min-height: 1.12em; } }
+@media (max-width: 759px) { .ai-how { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+
 /* ---------- RHTP ---------- */
 .hwy-wrap { flex: 0 1 400px; padding-bottom: 54px; position: relative; }
 .hwy-wrap::before, .hwy-wrap::after { content: ""; position: absolute; bottom: 0; width: 10px; height: 60px; background: var(--ink); }
@@ -293,6 +330,8 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .crew.teamrow { gap: 12px clamp(12px, 2vw, 24px); max-width: 420px; }
 .crew.teamrow svg { max-width: 64px; stroke: var(--blue); }
 .crew.teamrow span { font-size: 0.95rem; }
+.who-block { container-type: inline-size; }
+@container (min-width: 520px) { .crew.teamrow { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 620px; } }
 .portrait img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; box-shadow: 8px 8px 0 var(--blue); }
 .adv-copy { flex: 1 1 320px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .adv-copy .lede { max-width: 36rem; }
@@ -306,13 +345,11 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .quote cite { font: 400 0.75rem/1.4 var(--mono); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 
 /* ---------- close ---------- */
-.close { position: relative; overflow: hidden; background: var(--blue); color: var(--on-blue); padding-bottom: calc(clamp(120px, 15.3vw, 320px) + clamp(8px, 2vw, 28px)); }
-.close .land { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(120px, 15.3vw, 320px); fill: var(--blue); stroke: var(--on-blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.72; pointer-events: none; }
-.close .land * { vector-effect: non-scaling-stroke; }
-.close .land .nofill { fill: none; }
-.close .land .hair { stroke-width: 1.25; }
-.close .land .fillonly { stroke: none; }
-.close-in { position: relative; z-index: 1; }
+/* the blue is a box inside the page's width, not a band across it: the words and button above, the countryside along its foot */
+.close-box { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: var(--blue); color: var(--on-blue); }
+/* the drawing along the box's foot is his picture (countryside-town.png): white lines on nothing, so the blue shows through */
+.close .land { order: 2; display: block; width: 100%; max-width: none; height: auto; aspect-ratio: 2000 / 350; min-height: 104px; object-fit: cover; object-position: 50% 100%; opacity: 0.9; pointer-events: none; user-select: none; }
+.close-in { position: relative; z-index: 1; order: 1; padding: clamp(28px, 5.5vw, 72px) clamp(18px, 4.5vw, 60px) clamp(16px, 2.5vw, 32px); }
 .close-in { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px); container-type: inline-size; }
 .close-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 56px; }
 .close-top > div { min-width: 0; }
@@ -341,6 +378,9 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .jumble[data-state="mess"] .w12 { order: 2; rotate: 3deg; top: -0.02em; }
 .close-sort { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px 10px; }
 .close .hint { color: var(--on-blue); }
+/* in a narrow box the button starts at the left, under the words, so it and its arrow stay inside the blue */
+@media (max-width: 679px) { .close-sort { justify-content: flex-start; } }
+@container (max-width: 340px) { .close-sort { gap: 6px; } .close .btn.big { min-height: 56px; padding: 0 20px; font-size: 1.0625rem; } .close .hint svg { width: 40px; height: 19px; } .close .hint-txt { font-size: 1.35rem; } }
 @media (min-width: 680px) { .close-sort { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 14px; } .close-sort .btn { grid-column: 2; } .close .hint { grid-column: 3; justify-self: start; } }
 .cform { display: flex; flex-direction: column; gap: 20px; max-width: 46rem; }
 .cf-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -371,7 +411,67 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .news input { flex: 1 1 200px; min-width: 0; min-height: 52px; padding: 0 20px; border: 1.5px solid var(--on-blue); border-radius: 999px; background: var(--paper); color: var(--ink); font: 400 1rem var(--text); }
 .news .msg { min-height: 1.4em; font-size: 0.875rem; color: var(--on-blue-soft); }
 
-.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 28px; font-size: 0.875rem; color: var(--muted); }
+/* ---------- pages of their own: RHTP and the apprenticeship ---------- */
+.page-head { padding-block: clamp(40px, 6vw, 84px) clamp(48px, 6vw, 80px); }
+.page-head h1 { font-size: clamp(2.5rem, 9vw, 6rem); line-height: 0.98; }
+.page-head .lede { max-width: 42rem; margin-top: clamp(18px, 2.4vw, 28px); }
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); margin-top: clamp(32px, 4.5vw, 56px); }
+.way { position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: clamp(18px, 2.4vw, 28px); padding-right: 84px; border-radius: 8px; background: var(--blue); color: var(--on-blue); text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.way:hover { color: var(--on-blue); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.way:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.way .ptag { color: var(--on-blue-soft); font: 500 0.75rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.way strong { font: 900 clamp(1.45rem, 3vw, 2.4rem)/1.05 var(--display); }
+.way .d { font-size: 1rem; line-height: 1.45; }
+.way .go { position: absolute; top: clamp(14px, 1.8vw, 20px); right: clamp(14px, 1.8vw, 20px); display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--on-blue); border-radius: 50%; }
+.way .go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.way:hover .go { background: var(--on-blue); color: var(--blue); }
+@media (max-width: 700px) { .ways { grid-template-columns: minmax(0, 1fr); } }
+.split.from-top { align-items: flex-start; }
+.offers { flex: 1 1 380px; }
+.rule { flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px; margin: 0 8px 8px 0; padding: clamp(20px, 2.8vw, 32px); border: 1.5px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 8px 8px 0 var(--blue); }
+.rule .k, .sub { font: 400 0.75rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.rule h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 900; }
+.rule p { color: var(--body); font-size: 1rem; }
+.sub { margin: clamp(44px, 5.5vw, 68px) 0 14px; }
+.ai-how.eg { margin-top: 0; }
+.how { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(16px, 2.4vw, 32px); counter-reset: step; }
+.how li { counter-increment: step; display: flex; flex-direction: column; gap: 6px; padding-block: 16px; border-top: 2px solid var(--ink); }
+.how li::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 4px; border: 1.5px solid var(--ink); border-radius: 6px; font: 700 1rem/1 var(--display); }
+.how h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.15; }
+.how p { color: var(--body); font-size: 1rem; }
+@media (max-width: 900px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .how { grid-template-columns: minmax(0, 1fr); } }
+.btn.after { margin-top: clamp(28px, 3.5vw, 40px); }
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px); }
+.qa { display: flex; flex-direction: column; gap: 8px; padding-block: 20px; border-top: 2px solid var(--ink); }
+.qa h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+.qa p { color: var(--body); font-size: 1rem; }
+@media (max-width: 800px) { .faq { grid-template-columns: minmax(0, 1fr); } }
+.fine { max-width: 46rem; margin-top: 28px; color: var(--muted); font-size: 0.875rem; }
+.fine a { color: inherit; }
+.cta-band .head { margin-bottom: clamp(24px, 3vw, 36px); }
+.first-card { display: inline-flex; align-items: center; gap: clamp(16px, 2.4vw, 28px); max-width: 100%; margin: 0 8px 8px 0; padding: clamp(20px, 2.8vw, 32px) clamp(24px, 4vw, 48px) clamp(20px, 2.8vw, 32px) clamp(20px, 2.8vw, 32px); border: 1.5px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 8px 8px 0 var(--blue); }
+.first-card svg { flex: none; width: clamp(64px, 9vw, 96px); height: auto; overflow: visible; fill: var(--paper); stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; }
+.first-card figcaption { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.first-card b { font: 900 clamp(1.9rem, 4vw, 3rem)/1 var(--display); letter-spacing: -0.015em; }
+.first-card span { font: 400 0.75rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.first-copy { flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; max-width: 40rem; }
+.crew.six { max-width: 560px; }
+@media (min-width: 860px) { .crew.six { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: none; } }
+.qa a { color: var(--blue); font-weight: 600; }
+.more-link { align-self: flex-start; margin-top: 14px; }
+
+/* the footer: the firm and what it does, three lists of links, and a legal line under a rule */
+footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
+.foot-main { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 56px); padding-block: clamp(40px, 5vw, 64px) clamp(28px, 4vw, 44px); }
+.foot-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.foot-brand p { max-width: 21rem; color: var(--body); font-size: 0.9375rem; line-height: 1.5; }
+.foot-h { margin-bottom: 4px; font: 400 0.75rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.foot-col a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 0.9375rem; font-weight: 500; line-height: 1.3; text-decoration: none; }
+.foot-col a[href]:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.foot-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 18px 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; }
+@media (max-width: 899px) { .foot-main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .foot-brand { grid-column: 1 / -1; } }
+@media (max-width: 559px) { .foot-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -387,12 +487,15 @@ h1 .ln:last-child { margin-top: 0.2em; }
         "Organization"
       ],
       "@id": "https://scalestreet.com/#org",
-      "name": "Scale Street Solutions, LLC",
-      "alternateName": "Scale Street",
+      "name": "Scale St.",
+      "alternateName": [
+        "Scale Street",
+        "Scale Street Solutions"
+      ],
       "url": "https://scalestreet.com/",
       "logo": "https://scalestreet.com/img/scale-st-logo.png",
       "image": "https://scalestreet.com/og-image.png",
-      "description": "Healthcare transformation for health systems and the rural and community organizations they serve: strategy, execution, and change, measured with data and accelerated by AI.",
+      "description": "Scale St. is an advisory firm that helps the leaders of rural hospitals and clinics stay on top of every project, with monthly advisory, quick projects, larger initiatives and staffing.",
       "email": "mailto:tyler@tylerswallace.com",
       "address": {
         "@type": "PostalAddress",
@@ -422,7 +525,74 @@ h1 .ln:last-child { margin-top: 0.2em; }
           "value": "0QUU8"
         }
       ],
-      "naics": "611430"
+      "naics": "611430",
+      "legalName": "Scale Street Solutions, LLC",
+      "slogan": "Helping you manage all the things.",
+      "knowsAbout": [
+        "Rural Health Transformation Program (RHTP)",
+        "Rural hospitals",
+        "Critical access hospitals",
+        "Rural health clinics",
+        "Strategy",
+        "Portfolio management",
+        "Process improvement",
+        "AI enablement in healthcare",
+        "Healthcare staffing"
+      ],
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Leaders of rural hospitals and clinics"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Ways to work with Scale St.",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Monthly advisory",
+              "description": "An advisor a call away, and the Workspace to keep every project in one place.",
+              "provider": {
+                "@id": "https://scalestreet.com/#org"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Quick projects",
+              "description": "One problem, one fixed price, sized under the RHTP micro-purchase threshold.",
+              "provider": {
+                "@id": "https://scalestreet.com/#org"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Larger initiatives",
+              "description": "The bigger RHTP work. We bid, then a Scale St. team delivers.",
+              "provider": {
+                "@id": "https://scalestreet.com/#org"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Staffing",
+              "description": "The person you need on your team, such as an analyst, a portfolio manager or an executive.",
+              "provider": {
+                "@id": "https://scalestreet.com/#org"
+              }
+            }
+          }
+        ]
+      }
     },
     {
       "@type": "Person",
@@ -484,6 +654,84 @@ h1 .ln:last-child { margin-top: 0.2em; }
           "name": "IUPUI"
         }
       ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://scalestreet.com/#website",
+      "url": "https://scalestreet.com/",
+      "name": "Scale St.",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://scalestreet.com/#org"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://scalestreet.com/#webpage",
+      "url": "https://scalestreet.com/",
+      "name": "Scale St. | Rural hospital advisory, RHTP projects and staffing",
+      "description": "Scale St. helps rural hospital and clinic leaders stay on top of every project: monthly advisory, fixed-price quick projects, larger RHTP initiatives and staffing.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://scalestreet.com/#website"
+      },
+      "about": {
+        "@id": "https://scalestreet.com/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://scalestreet.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Scale St.?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scale St. is an advisory firm that helps the leaders of rural hospitals and clinics stay on top of every project. It is led by Tyler Wallace, Ph.D., and based in Athens, Georgia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who does Scale St. work with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scale St. works with the leaders of rural hospitals and clinics, including critical access hospitals and PPS hospitals."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can we work with Scale St.?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are four ways to work with Scale St.: monthly advisory for a small monthly fee, quick projects at a fixed price, larger initiatives won by bid, and staffing that places the person you need on your team."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Scale St. help with the Rural Health Transformation Program?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Scale St. helps plan, run and report on Rural Health Transformation Program (RHTP) projects: fixed-price work that fits under the micro-purchase threshold, and RFP responses for larger initiatives and staffing. See RHTP help."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Scale St. use AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scale St. uses AI in its own work and helps rural healthcare leaders put it to work in theirs: finding the first uses, setting it up safely with rules that keep patient information out, and training the team."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do we start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tell us what is on your list through the contact page. We reply by email."
+          }
+        }
+      ]
     }
   ]
 }
@@ -501,6 +749,7 @@ h1 .ln:last-child { margin-top: 0.2em; }
   <div class="wrap top-in">
     <a class="logo" href="#top" aria-label="Scale St. home"><svg width="135" height="28" aria-hidden="true"><use href="#wm"></use></svg></a>
     <div class="top-cta">
+      <a class="btn sm login"><span class="lg-w">Client login</span><span class="lg-n">Login</span></a>
       <a class="btn primary sm" href="/contact">Let&rsquo;s talk</a>
     </div>
   </div>
@@ -510,7 +759,6 @@ h1 .ln:last-child { margin-top: 0.2em; }
 
 <section class="hero" id="hero" data-state="mess" aria-labelledby="hero-title">
   <div class="wrap hero-in">
-    <p class="eyebrow">For rural hospitals and clinics</p>
     <h1 id="hero-title"><span class="ln">Helping you</span> <span class="ln">manage</span> <span class="ln"><span class="mark">all the things</span><span class="stop">.</span></span></h1>
     <p class="lede">We help rural healthcare leaders stay on top of every project.</p>
     <div class="lot-head">
@@ -534,9 +782,9 @@ h1 .ln:last-child { margin-top: 0.2em; }
 
       <p class="sr">Sixteen things on a rural hospital&rsquo;s list, sorted by area.</p>
       <ul>
-        <li class="thing c0 r0" style="--i:0;--mx:70%;--my:-540px;--mr:-7deg;--nx:2%;--ny:14px">Cost report</li>
+        <li class="thing c0 r0" style="--i:0;--mx:70%;--my:-495px;--mr:-7deg;--nx:2%;--ny:14px">Cost report</li>
         <li class="thing low c0 r1 t" style="--i:5;--mx:5%;--my:44px;--mr:5deg;--nx:40%;--ny:62px">340B audit</li>
-        <li class="thing c0 r2" style="--i:9;--mx:77%;--my:-430px;--mr:4deg;--nx:8%;--ny:112px">Chargemaster</li>
+        <li class="thing c0 r2" style="--i:9;--mx:77%;--my:-405px;--mr:4deg;--nx:8%;--ny:112px">Chargemaster</li>
         <li class="thing low c0 r3" style="--i:13;--mx:29%;--my:168px;--mr:-4deg;--nx:44%;--ny:156px">Price transparency</li>
 
         <li class="thing c1 r0 b" style="--i:2;--mx:69%;--my:-340px;--mr:-3deg;--nx:3%;--ny:204px">Swing bed program</li>
@@ -546,7 +794,7 @@ h1 .ln:last-child { margin-top: 0.2em; }
 
         <li class="thing c2 r0" style="--i:1;--mx:73%;--my:-190px;--mr:6deg;--nx:46%;--ny:336px">Telehealth carts</li>
         <li class="thing low c2 r1 b" style="--i:6;--mx:61%;--my:206px;--mr:3deg;--nx:12%;--ny:392px">Recruiting</li>
-        <li class="thing c2 r2" style="--i:10;--mx:85%;--my:-500px;--mr:12deg;--nx:55%;--ny:104px">RHC billing</li>
+        <li class="thing c2 r2" style="--i:10;--mx:85%;--my:-470px;--mr:12deg;--nx:55%;--ny:104px">RHC billing</li>
         <li class="thing low c2 r3 t" style="--i:14;--mx:39%;--my:86px;--mr:-9deg;--nx:42%;--ny:424px">Clinic hours</li>
 
         <li class="thing c3 r0 t" style="--i:3;--mx:84%;--my:-120px;--mr:-10deg;--nx:4%;--ny:462px">EHR upgrade</li>
@@ -650,6 +898,36 @@ h1 .ln:last-child { margin-top: 0.2em; }
   </div>
 </section>
 
+<section class="band ai-band" id="ai" aria-labelledby="ai-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="ai-title">Put AI <span class="hl">to work</span><span class="stop">.</span></h2>
+      <p class="lede">Scale St. is an AI-forward firm. We use AI in our own work, and we help rural healthcare leaders put it to work in theirs.</p>
+    </div>
+    <div class="ask" id="ask" data-state="ready">
+      <div class="ask-top">
+        <span class="ask-k">Ask AI to</span>
+      </div>
+      <div class="ask-body" aria-hidden="true">
+        <p class="ask-line"><span id="askText">summarize this week&rsquo;s RHTP updates</span><i class="caret"></i></p>
+      </div>
+      <div class="ask-pick">
+        <span class="ask-k">Try one</span>
+        <button class="pick done" type="button" aria-pressed="true" data-ask="summarize this week&rsquo;s RHTP updates" aria-label="Updates: ask AI to summarize this week&rsquo;s RHTP updates"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Updates</button>
+        <button class="pick" type="button" aria-pressed="false" data-ask="draft the monthly RHTP status report" aria-label="Status report: ask AI to draft the monthly RHTP status report"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Status report</button>
+        <button class="pick" type="button" aria-pressed="false" data-ask="write the RHTP briefing for the board" aria-label="Board briefing: ask AI to write the RHTP briefing for the board"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Board briefing</button>
+        <button class="pick" type="button" aria-pressed="false" data-ask="draft the RHTP budget narrative" aria-label="Budget: ask AI to draft the RHTP budget narrative"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Budget</button>
+        <button class="pick" type="button" aria-pressed="false" data-ask="lay out the RHTP project timeline" aria-label="Timeline: ask AI to lay out the RHTP project timeline"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Timeline</button>
+      </div>
+    </div>
+    <ul class="ai-how">
+      <li><h3>Find the first uses</h3><p>We go through your list and pick the work AI can take first.</p></li>
+      <li><h3>Set it up safely</h3><p>The tools you already have, such as Microsoft 365 Copilot, with clear rules that keep patient information out.</p></li>
+      <li><h3>Teach your team</h3><p>Hands-on training with your own work. AI drafts, and your people decide.</p></li>
+    </ul>
+  </div>
+</section>
+
 <section class="band rhtp-band" id="rhtp" aria-labelledby="rhtp-title">
   <div class="wrap">
     <div class="head">
@@ -673,6 +951,7 @@ h1 .ln:last-child { margin-top: 0.2em; }
         <li><h3>Larger initiatives</h3><p><strong>Program launch.</strong> A telehealth or remote monitoring program, from plan to go-live.</p></li>
         <li><h3>Staffing</h3><p><strong>Portfolio management.</strong> A portfolio manager to oversee your RHTP projects.</p></li>
       </ul>
+      <a class="textlink more-link" href="/rhtp">How we work on RHTP projects</a>
     </div>
   </div>
   </div>
@@ -682,20 +961,20 @@ h1 .ln:last-child { margin-top: 0.2em; }
   <div class="wrap">
     <p class="logo-note">Our client list and growing&hellip;</p>
     <ul class="logo-grid">
-      <li><img src="/img/logos/piedmont-healthcare.webp" alt="Piedmont Healthcare" width="261" height="120"></li>
-      <li><img src="/img/logos/bon-secours-mercy-health.webp" alt="Bon Secours Mercy Health" width="360" height="73"></li>
-      <li><img src="/img/logos/deaconess-health-system.webp" alt="Deaconess Health System" width="311" height="120"></li>
-      <li><img src="/img/logos/clinch-memorial-hospital.webp" alt="Clinch Memorial Hospital" width="360" height="115"></li>
-      <li><img src="/img/logos/elbert-memorial-hospital.webp" alt="Elbert Memorial Hospital" width="360" height="68"></li>
-      <li><img src="/img/logos/medlink-georgia.webp" alt="MedLink Georgia" width="360" height="95"></li>
-      <li><img src="/img/logos/hometown-health.webp" alt="HomeTown Health" width="118" height="120"></li>
-      <li><img src="/img/logos/georgia-primary-care-association.svg" alt="Georgia Primary Care Association" width="696" height="273"></li>
-      <li><img src="/img/logos/georgia-nurses-association.webp" alt="Georgia Nurses Association" width="360" height="109"></li>
-      <li><img src="/img/logos/microsoft.webp" alt="Microsoft" width="360" height="77"></li>
-      <li><img src="/img/logos/university-of-georgia.webp" alt="University of Georgia" width="278" height="120"></li>
-      <li><img src="/img/logos/athens-technical-college.webp" alt="Athens Technical College" width="290" height="120"></li>
-      <li><img src="/img/logos/pope-international.webp" alt="Pope International" width="360" height="102"></li>
-      <li><img src="/img/logos/hope-for-georgia-moms.webp" alt="Hope for Georgia Moms" width="360" height="108"></li>
+      <li><img loading="lazy" decoding="async" src="/img/logos/piedmont-healthcare.webp" alt="Piedmont Healthcare" width="261" height="120"></li>
+      <li><img loading="lazy" decoding="async" src="/img/logos/bon-secours-mercy-health.webp" alt="Bon Secours Mercy Health" width="360" height="73"></li>
+      <li><img loading="lazy" decoding="async" src="/img/logos/deaconess-health-system.webp" alt="Deaconess Health System" width="311" height="120"></li>
+      <li><img loading="lazy" decoding="async" src="/img/logos/clinch-memorial-hospital.webp" alt="Clinch Memorial Hospital" width="360" height="115"></li>
+      <li><img loading="lazy" decoding="async" src="/img/logos/elbert-memorial-hospital.webp" alt="Elbert Memorial Hospital" width="360" height="68"></li>
+      <li><img loading="lazy" decoding="async" src="/img/logos/medlink-georgia.webp" alt="MedLink Georgia" width="360" height="95"></li>
+      <li><img loading="lazy" decoding="async" src="/img/logos/hometown-health.webp" alt="HomeTown Health" width="118" height="120"></li>
+      <li><img loading="lazy" decoding="async" src="/img/logos/georgia-primary-care-association.svg" alt="Georgia Primary Care Association" width="696" height="273"></li>
+      <li><img loading="lazy" decoding="async" src="/img/logos/georgia-nurses-association.webp" alt="Georgia Nurses Association" width="360" height="109"></li>
+      <li><img loading="lazy" decoding="async" src="/img/logos/microsoft.webp" alt="Microsoft" width="360" height="77"></li>
+      <li><img loading="lazy" decoding="async" src="/img/logos/university-of-georgia.webp" alt="University of Georgia" width="278" height="120"></li>
+      <li><img loading="lazy" decoding="async" src="/img/logos/athens-technical-college.webp" alt="Athens Technical College" width="290" height="120"></li>
+      <li><img loading="lazy" decoding="async" src="/img/logos/pope-international.webp" alt="Pope International" width="360" height="102"></li>
+      <li><img loading="lazy" decoding="async" src="/img/logos/hope-for-georgia-moms.webp" alt="Hope for Georgia Moms" width="360" height="108"></li>
     </ul>
   </div>
 </section>
@@ -706,9 +985,9 @@ h1 .ln:last-child { margin-top: 0.2em; }
       <h2 id="adv-title">Tyler Wallace, Ph.D., and <span class="hl">the team</span><span class="stop">.</span></h2>
     </div>
     <div class="split">
-      <figure class="portrait"><img src="/img/tyler-portrait@2x.jpg" alt="Tyler Wallace standing beside a brick wall." width="860" height="1075"><figcaption><b>Tyler Wallace, Ph.D.</b><span>Founder</span></figcaption></figure>
+      <figure class="portrait"><img loading="lazy" decoding="async" src="/img/tyler-portrait@2x.jpg" alt="Tyler Wallace, Ph.D., founder of Scale St., standing beside a brick wall." width="860" height="1075"><figcaption><b>Tyler Wallace, Ph.D.</b><span>Founder</span></figcaption></figure>
       <div class="adv-copy">
-        <p class="lede">We bring strategy, portfolio management, process improvement and the technology to run them. Tyler leads the work, with a team of analysts, portfolio managers and executives beside him.</p>
+        <p class="lede">We bring strategy, portfolio management, process improvement and the technology to run them. Tyler leads the work, with a team of analysts, project managers, data scientists, researchers and former CEOs beside him.</p>
         <div class="who-block">
           <span class="k">Tyler</span>
           <ul class="tags">
@@ -717,63 +996,49 @@ h1 .ln:last-child { margin-top: 0.2em; }
             <li>Portfolio management</li>
             <li>Six Sigma Black Belt</li>
             <li>Technology leadership</li>
-            <li>Microsoft 365, Copilot and Azure</li>
           </ul>
         </div>
         <div class="who-block">
           <span class="k">The team includes</span>
           <ul class="crew teamrow">
             <li><svg viewBox="0 0 80 96" aria-hidden="true"><use href="#person"/></svg><span>Analysts</span></li>
-            <li><svg viewBox="0 0 80 96" aria-hidden="true"><use href="#person"/></svg><span>Portfolio managers</span></li>
-            <li><svg viewBox="0 0 80 96" aria-hidden="true"><use href="#person"/></svg><span>Executives</span></li>
+            <li><svg viewBox="0 0 80 96" aria-hidden="true"><use href="#person"/></svg><span>Project managers</span></li>
+            <li><svg viewBox="0 0 80 96" aria-hidden="true"><use href="#person"/></svg><span>Data scientists</span></li>
+            <li><svg viewBox="0 0 80 96" aria-hidden="true"><use href="#person"/></svg><span>Researchers</span></li>
+            <li><svg viewBox="0 0 80 96" aria-hidden="true"><use href="#person"/></svg><span>Former CEOs</span></li>
           </ul>
         </div>
         <div class="fields">
           <span class="k">Experience in</span>
           <span class="v">Rural health · Community health · Academic medicine · Global health</span>
         </div>
+        <a class="textlink" href="/apprenticeship">The Scale St. apprenticeship</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band close on-blue" id="start" aria-labelledby="close-title">
-    <svg class="land" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <!-- far ridge -->
-      <path class="nofill" d="M0 142 C 130 104, 270 104, 400 134 S 640 160, 780 122 S 1060 84, 1220 124 S 1390 142, 1440 116"/>
-      <!-- field rows on the far slope -->
-      <path class="nofill hair" d="M930 112 C 990 128, 1010 150, 1000 178 M985 104 C 1050 122, 1080 148, 1076 178 M1045 98 C 1110 116, 1150 146, 1152 178"/>
-      <!-- trees, left -->
-      <path d="M300 196 V166"/><circle cx="300" cy="146" r="23"/>
-      <path d="M338 196 V172"/><circle cx="338" cy="160" r="15"/>
-      <!-- fence -->
-      <path class="nofill" d="M70 172 L250 168 M70 181 L250 177 M82 166 V192 M116 165 V192 M150 164 V192 M184 163 V192 M218 163 V192"/>
-      <!-- tree beside the barn -->
-      <path d="M512 196 V170"/><circle cx="512" cy="152" r="19"/>
-      <!-- barn -->
-      <path d="M556 196 V150 L572 127 L620 110 L668 127 L684 150 V196 Z"/>
-      <path class="nofill" d="M556 150 H684 M603 196 V163 H637 V196 M603 163 L637 196 M637 163 L603 196"/>
-      <rect x="611" y="124" width="18" height="15"/>
-      <!-- silo -->
-      <path d="M696 196 V126 A14 14 0 0 1 724 126 V196 Z"/>
-      <path class="nofill" d="M696 148 H724 M696 170 H724"/>
-      <!-- windpump -->
-      <path class="nofill" d="M846 196 L857 112 M874 196 L863 112 M849 172 L871 150 M871 172 L851 150 M852 150 L868 131 M868 150 L854 131"/>
-      <circle cx="860" cy="100" r="17"/>
-      <path class="nofill" d="M860 83 V117 M843 100 H877 M848 88 L872 112 M872 88 L848 112"/>
-      <path d="M877 100 L899 91 V109 Z"/>
-      <!-- water tower -->
-      <path class="nofill" d="M1232 116 L1224 196 M1276 116 L1284 196 M1254 122 V196 M1228 150 L1280 150 M1227 162 L1281 180 M1281 162 L1227 180"/>
-      <path d="M1226 96 Q1226 72 1254 72 Q1282 72 1282 96 V112 Q1254 124 1226 112 Z"/>
-      <path class="nofill" d="M1226 96 Q1254 106 1282 96"/>
-      <!-- trees, right -->
-      <path d="M1352 196 V166"/><circle cx="1352" cy="146" r="22"/>
-      <path d="M1388 196 V174"/><circle cx="1388" cy="162" r="14"/>
-      <!-- the near ground, in front of everything -->
-      <path class="fillonly" d="M0 188 C 200 174, 400 198, 620 186 S 1000 170, 1440 190 V220 H0 Z"/>
-      <path class="nofill" d="M0 188 C 200 174, 400 198, 620 186 S 1000 170, 1440 190"/>
-    </svg>
-  <div class="wrap close-in">
+<section class="band" id="questions" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="faq-title">Questions, <span class="hl">answered</span><span class="stop">.</span></h2>
+    </div>
+    <div class="faq">
+      <div class="qa"><h3>What is Scale St.?</h3><p>Scale St. is an advisory firm that helps the leaders of rural hospitals and clinics stay on top of every project. It is led by Tyler Wallace, Ph.D., and based in Athens, Georgia.</p></div>
+      <div class="qa"><h3>Who does Scale St. work with?</h3><p>Scale St. works with the leaders of rural hospitals and clinics, including critical access hospitals and PPS hospitals.</p></div>
+      <div class="qa"><h3>How can we work with Scale St.?</h3><p>There are four ways to work with Scale St.: monthly advisory for a small monthly fee, quick projects at a fixed price, larger initiatives won by bid, and staffing that places the person you need on your team.</p></div>
+      <div class="qa"><h3>Does Scale St. help with the Rural Health Transformation Program?</h3><p>Yes. Scale St. helps plan, run and report on Rural Health Transformation Program (RHTP) projects: fixed-price work that fits under the micro-purchase threshold, and RFP responses for larger initiatives and staffing. See <a href="/rhtp">RHTP help</a>.</p></div>
+      <div class="qa"><h3>How does Scale St. use AI?</h3><p>Scale St. uses AI in its own work and helps rural healthcare leaders put it to work in theirs: finding the first uses, setting it up safely with rules that keep patient information out, and training the team.</p></div>
+      <div class="qa"><h3>How do we start?</h3><p>Tell us what is on your list through the <a href="/contact">contact page</a>. We reply by email.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band close" id="start" aria-labelledby="close-title">
+  <div class="wrap">
+  <div class="close-box on-blue">
+    <img class="land" src="/img/countryside-town.png" alt="" width="2000" height="350" loading="lazy" decoding="async">
+  <div class="close-in">
     <h2 class="jumble" id="close-title" data-state="mess"><span class="w w1">Rural</span> <span class="w w2">healthcare</span> <span class="w w3">leader,</span><span class="brk"></span> <span class="w w4">let&rsquo;s</span> <span class="w w5">bring</span> <span class="w w6">order</span> <span class="w w7">to</span> <span class="w w8">the</span> <span class="w w9"><span class="mark2">chaos</span><span class="stop">.</span></span><span class="brk"></span> <a class="w w10" href="/contact" aria-label="Contact us today">Contact</a> <a class="w w11" href="/contact" tabindex="-1" aria-hidden="true">us</a> <a class="w w12" href="/contact" tabindex="-1" aria-hidden="true">today</a></h2>
     <div class="close-sort">
       <button class="btn big" id="orderBtn" type="button">Bring order</button>
@@ -783,6 +1048,8 @@ h1 .ln:last-child { margin-top: 0.2em; }
       </span>
     </div>
   </div>
+  </div>
+  </div>
 </section>
 
 
@@ -790,11 +1057,46 @@ h1 .ln:last-child { margin-top: 0.2em; }
 </main>
 
 <footer>
-  <div class="wrap foot-in">
-    <svg width="96" height="20" role="img" aria-label="Scale St." style="color:#0a0a0a"><use href="#wm"></use></svg>
-    <span>Scale St. © 2026</span>
+  <div class="wrap">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <a class="logo" href="#top" aria-label="Scale St. home"><svg width="120" height="25" aria-hidden="true"><use href="#wm"></use></svg></a>
+        <p>Advisory, projects and staffing for rural hospitals and clinics.</p>
+      </div>
+      <nav class="foot-col" aria-label="Services">
+        <p class="foot-h">Services</p>
+        <ul>
+          <li><a href="#street">Monthly advisory</a></li>
+          <li><a href="#street">Quick projects</a></li>
+          <li><a href="#street">Larger initiatives</a></li>
+          <li><a href="#street">Staffing</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="RHTP">
+        <p class="foot-h">RHTP</p>
+        <ul>
+          <li><a href="/rhtp">RHTP help</a></li>
+          <li><a href="/rhtp#micro">Micro-purchase activities</a></li>
+          <li><a href="/rhtp#rfp">RFP responses</a></li>
+          <li><a href="/rhtp#questions">RHTP questions</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Company">
+        <p class="foot-h">Company</p>
+        <ul>
+          <li><a href="#advisor">Team</a></li>
+          <li><a href="/apprenticeship">Apprenticeship</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a class="foot-login">Client login</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Scale Street Solutions, LLC. All rights reserved.</span>
+      <span>Athens, Georgia</span>
+    </div>
   </div>
 </footer>
-<script src="/js/site.js?v=b3c36d85e9" defer></script>
+<script src="/js/site.js?v=83b777f3dd" defer></script>
 </body>
 </html>
