@@ -105,8 +105,8 @@ button { font: inherit; color: inherit; }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; padding-block: 10px; }
 .logo { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
 .logo:hover { color: var(--ink); }
-.nav { display: flex; gap: 2px; }
-.nav a, .signin { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; color: var(--ink); font-size: 0.9375rem; font-weight: 500; text-decoration: none; }
+.nav { display: flex; gap: 2px; margin-left: auto; }
+.nav a, .signin { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; color: var(--ink); font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .nav a:hover { background: var(--tint); color: var(--ink); }
 .signin { color: var(--blue); font-weight: 600; }
 .top-cta { display: flex; align-items: center; gap: 8px; }
@@ -118,7 +118,8 @@ button { font: inherit; color: inherit; }
 .top .logo svg { width: 183px; height: auto; aspect-ratio: 135 / 28; }
 @media (max-width: 479px) { .top-in { column-gap: 12px; } .top-cta { gap: 6px; } .top .btn.sm { padding: 0 13px; } .top .logo svg { width: min(183px, calc(100vw - 264px)); } }
 @media (max-width: 389px) { .lg-w { display: none; } .lg-n { display: inline; } .top .logo svg { width: max(108px, min(183px, calc(100vw - 222px))); } }
-@media (max-width: 880px) { .nav, .signin { display: none; } }
+/* the two menu links sit at the right, before the buttons; on a phone they take a row of their own under the wordmark, still at the right */
+@media (max-width: 699px) { .top-in { flex-wrap: wrap; } .nav { order: 3; flex-basis: 100%; justify-content: flex-end; margin: -6px -14px -4px 0; } }
 
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: hidden; overflow: clip; background: var(--paper); }
@@ -300,6 +301,14 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .ai-how li { display: flex; flex-direction: column; gap: 6px; padding-block: 16px; border-top: 2px solid var(--ink); }
 .ai-how h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.15; }
 .ai-how p { color: var(--body); font-size: 1rem; }
+/* his three AI credentials: a mark over each name. The first two marks are plain ones made for this page; the third is Microsoft's own MCT badge */
+.creds li { gap: 8px; padding-top: 22px; }
+.seal { display: grid; place-content: center; justify-items: center; gap: 3px; width: 104px; height: 104px; margin: 0 6px 16px 0; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--paper); box-shadow: 5px 5px 0 var(--blue); text-align: center; }
+.seal-k { font: 500 0.5625rem/1.2 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.seal b { font: 900 1.45rem/1 var(--display); letter-spacing: -0.01em; }
+.seal-s { font: 600 0.6875rem/1.2 var(--text); }
+.seal-pic { display: block; width: 104px; height: 104px; margin: 0 6px 16px 0; }
+.seal-pic img { display: block; width: 164px; height: 164px; max-width: none; margin: -30px 0 0 -30px; }
 @media (min-width: 640px) { .ask-line { min-height: 1.12em; } }
 @media (max-width: 759px) { .ai-how { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
@@ -426,6 +435,53 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .way .go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
 .way:hover .go { background: var(--on-blue); color: var(--blue); }
 @media (max-width: 700px) { .ways { grid-template-columns: minmax(0, 1fr); } }
+/* how the money travels: four signs on posts along one road (down the left side on a phone) */
+.route { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(16px, 2.4vw, 32px); }
+.route::before { content: ""; position: absolute; left: 0; right: 0; top: 60px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--paper) 55%, transparent 0) 0 4px / 34px 2px repeat-x, var(--ink); }
+.route li { position: relative; display: flex; flex-direction: column; gap: 6px; padding-top: 92px; }
+.route li::before { content: ""; position: absolute; left: 16px; top: 28px; width: 3px; height: 34px; background: var(--ink); }
+.route .sign { position: absolute; left: 0; top: 0; }
+.route h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.15; }
+.route p { color: var(--body); font-size: 1rem; }
+@media (max-width: 759px) {
+  .route { grid-template-columns: minmax(0, 1fr); gap: 26px 0; }
+  .route::before { left: 0; right: auto; top: 0; bottom: 0; width: 10px; height: auto; background: linear-gradient(180deg, var(--paper) 55%, transparent 0) 4px 0 / 2px 34px repeat-y, var(--ink); }
+  .route li { padding: 0 0 0 44px; }
+  .route li::before { left: 10px; top: 13px; width: 34px; height: 3px; }
+  .route .sign { position: relative; align-self: flex-start; margin-bottom: 4px; }
+}
+/* the threshold tool: slide the size of the work and see which of three stretches of road it lands on (the two signs are the federal lines).
+   The road is not to scale: it is stretched between fixed marks ($1,000, $15,000, $350,000, $500,000) so each stretch has room. */
+.thr { margin: clamp(40px, 5vw, 60px) 8px 8px 0; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 8px 8px 0 var(--blue); }
+.thr-top { padding: clamp(18px, 3vw, 28px) clamp(18px, 3vw, 32px) 0; }
+.thr-f { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.thr-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.thr-note { color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
+.thr-size { display: flex; align-items: center; gap: 16px; }
+.thr-size input { flex: 1 1 auto; min-width: 0; height: 44px; margin: 0; accent-color: var(--blue); cursor: pointer; }
+.thr-size output { flex: none; min-width: 6.4ch; font: 900 clamp(1.5rem, 3vw, 2.1rem)/1 var(--display); text-align: right; }
+.thr-road { position: relative; height: 142px; margin: 26px clamp(18px, 3vw, 32px) 0; --t: 36%; --s: 84%; }
+.thr-road::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--paper) 55%, transparent 0) 0 4px / 34px 2px repeat-x, var(--ink); }
+.thr-z { position: absolute; top: 0; bottom: 14px; display: flex; justify-content: center; padding-top: 8px; overflow: hidden; transition: left .35s var(--ease), width .35s var(--ease), background .25s; }
+.thr-z b { font: 500 0.75rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.thr-z.z1 { left: 0; width: var(--t); border-radius: 8px 0 0 0; }
+.thr-z.z2 { left: var(--t); width: calc(var(--s) - var(--t)); }
+.thr-z.z3 { left: var(--s); right: 0; border-radius: 0 8px 0 0; }
+.thr[data-zone="1"] .z1, .thr[data-zone="2"] .z2, .thr[data-zone="3"] .z3 { background: var(--tint); }
+.thr[data-zone="1"] .z1 b, .thr[data-zone="2"] .z2 b, .thr[data-zone="3"] .z3 b { color: var(--ink); font-weight: 600; }
+.thr-post { position: absolute; bottom: 14px; z-index: 1; display: flex; flex-direction: column; align-items: center; transform: translateX(-50%); transition: left .35s var(--ease); }
+.thr-post::after { content: ""; width: 3px; height: 22px; background: var(--ink); }
+.thr-post.p2::after { height: 60px; }   /* the far sign stands taller, so the two never cover each other when they are close */
+.thr-post.p1 { left: var(--t); }
+.thr-post.p2 { left: var(--s); align-items: flex-end; transform: translateX(calc(-100% + 1.5px)); }
+.thr-dot { position: absolute; left: 29.2%; bottom: 3px; z-index: 2; width: 24px; height: 24px; margin-left: -12px; border: 3px solid var(--paper); border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 1.5px var(--ink); transition: left .12s linear; }
+.thr-res { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 18px; padding: 18px clamp(18px, 3vw, 32px) 0; border-top: 1px solid var(--line); }
+.thr-say { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--body); font-size: 1.0625rem; }
+.thr-k { font: 900 clamp(1.4rem, 2.6vw, 1.9rem)/1.1 var(--display); color: var(--ink); }
+.thr-say strong { color: var(--ink); font-weight: 700; }
+.thr-foot { padding: 14px clamp(18px, 3vw, 32px) clamp(18px, 3vw, 24px); color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
+@media (max-width: 699px) { .thr-res .btn { flex: 1 1 100%; } }
+.close-box.calm .close-in { align-items: flex-start; padding-bottom: clamp(8px, 1.5vw, 20px); }
 .split.from-top { align-items: flex-start; }
 .offers { flex: 1 1 380px; }
 .rule { flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px; margin: 0 8px 8px 0; padding: clamp(20px, 2.8vw, 32px); border: 1.5px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 8px 8px 0 var(--blue); }
@@ -459,7 +515,34 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .crew.six { max-width: 560px; }
 @media (min-width: 860px) { .crew.six { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: none; } }
 .qa a { color: var(--blue); font-weight: 600; }
+.where { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px, 5vw, 72px); margin-top: clamp(32px, 4.5vw, 56px); }
+.where .hwy-wrap { flex: 0 1 360px; }
+.where .ai-how { flex: 1 1 380px; grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+.where .ai-how li:last-child { border-bottom: 2px solid var(--ink); }
 .more-link { align-self: flex-start; margin-top: 14px; }
+
+/* ---------- the client login page. A placeholder: it looks like the Workspace's sign-in, signs nobody in, and takes no email or password ---------- */
+.login-page { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+.lp-side { position: relative; display: flex; flex-direction: column; gap: 14px; overflow: hidden; padding: 18px max(clamp(16px, 4vw, 40px), env(safe-area-inset-left, 0px)) 0; background: var(--blue); color: var(--on-blue); }
+.lp-k { font: 500 0.75rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lp-side .lp-k { color: var(--on-blue-soft); }
+.lp-say { font: 900 clamp(1.7rem, 4.4vw, 3.8rem)/1.04 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.lp-say .mark2 { display: inline-block; padding: 0.02em 0.14em 0.08em; border-radius: 0.07em; background: var(--on-blue); color: var(--blue); white-space: nowrap; }
+.lp-say .stop { color: var(--on-blue-dot); }
+.lp-land { display: block; width: calc(100% + 2 * clamp(16px, 4vw, 40px)); max-width: none; height: auto; aspect-ratio: 2752 / 530; min-height: 72px; margin: auto calc(-1 * clamp(16px, 4vw, 40px)) 0; object-fit: cover; object-position: 50% 100%; opacity: 0.9; }
+.lp-main { display: flex; flex-direction: column; min-width: 0; padding: 18px max(clamp(16px, 4vw, 56px), env(safe-area-inset-right, 0px)) 14px clamp(16px, 4vw, 56px); }
+.lp-brand { display: inline-flex; flex-direction: column; align-self: flex-start; gap: 3px; min-height: 44px; color: var(--ink); text-decoration: none; }
+.lp-brand:hover { color: var(--ink); }
+.lp-form { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; max-width: 26rem; margin: auto 0; padding-block: clamp(36px, 7vw, 64px); }
+.lp-form h1 { font-size: clamp(2.8rem, 6vw, 4.4rem); line-height: 1; }
+.lp-form .btn { align-self: stretch; margin-top: 8px; }
+.lp-note { display: none; align-self: stretch; padding: 14px 16px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--tint); font-size: 0.9375rem; }
+.lp-note:target { display: block; }
+.lp-note a, .lp-alt a { font-weight: 600; }
+.lp-alt { color: var(--body); font-size: 0.9375rem; }
+.lp-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; color: var(--muted); font-size: 0.8125rem; }
+.lp-foot a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+@media (min-width: 760px) { .login-page { grid-template-columns: minmax(300px, 42%) minmax(0, 1fr); } .lp-side { gap: clamp(20px, 4vh, 48px); padding-top: 26px; } .lp-main { padding-top: 26px; } .lp-land { min-height: 170px; } }
 
 /* the footer: the firm and what it does, three lists of links, and a legal line under a rule */
 footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
@@ -544,7 +627,7 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
           "name": "What do Scale St. apprentices work on?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Apprentices take part in the kinds of work Scale St. does for rural hospitals and clinics: data analysis, project and portfolio work, Rural Health Transformation Program (RHTP) projects, putting AI to work safely, research and presenting."
+            "text": "Apprentices take part in the kinds of work Scale St. does for rural hospitals and clinics: data analysis, project and portfolio work, Rural Health Transformation Program (RHTP) projects, putting AI to work safely, research, and presenting."
           }
         },
         {
@@ -560,7 +643,7 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
           "name": "Who do apprentices work with?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Apprentices work beside the Scale St. team of analysts, project managers, data scientists, researchers and former CEOs, led by Tyler Wallace, Ph.D., the founder of Scale St."
+            "text": "Apprentices work beside the Scale St. team of analysts, project managers, data scientists, researchers, and former CEOs, led by Tyler Wallace, Ph.D., the founder of Scale St."
           }
         },
         {
@@ -588,8 +671,9 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
 <header class="top" id="top">
   <div class="wrap top-in">
     <a class="logo" href="/" aria-label="Scale St. home"><svg width="135" height="28" aria-hidden="true"><use href="#wm"></use></svg></a>
+    <nav class="nav" aria-label="Main"><a href="/rhtp">RHTP</a><a href="/about">About us</a></nav>
     <div class="top-cta">
-      <a class="btn sm login"><span class="lg-w">Client login</span><span class="lg-n">Login</span></a>
+      <a class="btn sm login" href="/login"><span class="lg-w">Client login</span><span class="lg-n">Login</span></a>
       <a class="btn primary sm" href="/contact">Let&rsquo;s talk</a>
     </div>
   </div>
@@ -611,7 +695,7 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
     </div>
     <ul class="ai-how eg">
       <li><h3>Who it is for</h3><p>Graduate students headed into healthcare leadership, such as students in a Master of Health Administration program.</p></li>
-      <li><h3>What apprentices do</h3><p>Work beside Scale St. analysts, project managers, data scientists and researchers on projects for rural hospitals and clinics.</p></li>
+      <li><h3>What apprentices do</h3><p>Work beside Scale St. analysts, project managers, data scientists, and researchers on projects for rural hospitals and clinics.</p></li>
       <li><h3>Why we do it</h3><p>Rural healthcare does not have enough people for this work. The apprenticeship is one way we help train more of them.</p></li>
     </ul>
   </div>
@@ -624,12 +708,12 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
       <p class="lede">Apprentices take part in the same kinds of work Scale St. does for its clients.</p>
     </div>
     <ul class="ai-how eg">
-      <li><h3>Data analysis</h3><p>The numbers behind a plan, a baseline or a board decision.</p></li>
-      <li><h3>Project and portfolio work</h3><p>Plans, milestones and status for the projects a hospital is running.</p></li>
-      <li><h3>RHTP projects</h3><p>Planning, tracking and reporting on Rural Health Transformation Program work.</p></li>
+      <li><h3>Data analysis</h3><p>The numbers behind a plan, a baseline, or a board decision.</p></li>
+      <li><h3>Project and portfolio work</h3><p>Plans, milestones, and status for the projects a hospital is running.</p></li>
+      <li><h3>RHTP projects</h3><p>Planning, tracking, and reporting on Rural Health Transformation Program work.</p></li>
       <li><h3>AI in practice</h3><p>Finding where AI can take work off a team, with rules that keep patient information out.</p></li>
       <li><h3>Research</h3><p>Reading the rules and the evidence, and writing them up in plain words.</p></li>
-      <li><h3>Presenting</h3><p>Sharing the work with leaders, boards and conference rooms.</p></li>
+      <li><h3>Presenting</h3><p>Sharing the work with leaders, boards, and conference rooms.</p></li>
     </ul>
   </div>
 </section>
@@ -678,9 +762,9 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
     <div class="faq">
       <div class="qa"><h3>What is the Scale St. apprenticeship?</h3><p>The Scale St. apprenticeship is a program in which graduate students learn the work of rural healthcare transformation by doing it, beside the Scale St. team.</p></div>
       <div class="qa"><h3>Who is the apprenticeship for?</h3><p>The apprenticeship is for graduate students headed into healthcare leadership, such as students in a Master of Health Administration program.</p></div>
-      <div class="qa"><h3>What do Scale St. apprentices work on?</h3><p>Apprentices take part in the kinds of work Scale St. does for rural hospitals and clinics: data analysis, project and portfolio work, Rural Health Transformation Program (RHTP) projects, putting AI to work safely, research and presenting.</p></div>
+      <div class="qa"><h3>What do Scale St. apprentices work on?</h3><p>Apprentices take part in the kinds of work Scale St. does for rural hospitals and clinics: data analysis, project and portfolio work, Rural Health Transformation Program (RHTP) projects, putting AI to work safely, research, and presenting.</p></div>
       <div class="qa"><h3>Who was the first Scale St. apprentice?</h3><p>Ronel Saintvil, a Master of Health Administration student at the University of Georgia, was the first Scale St. apprentice.</p></div>
-      <div class="qa"><h3>Who do apprentices work with?</h3><p>Apprentices work beside the Scale St. team of analysts, project managers, data scientists, researchers and former CEOs, led by Tyler Wallace, Ph.D., the founder of Scale St.</p></div>
+      <div class="qa"><h3>Who do apprentices work with?</h3><p>Apprentices work beside the Scale St. team of analysts, project managers, data scientists, researchers, and former CEOs, led by Tyler Wallace, Ph.D., the founder of Scale St.</p></div>
       <div class="qa"><h3>How do I ask about an apprenticeship?</h3><p>Write to Scale St. through the contact page. Tell us about your graduate program and what you want to learn.</p></div>
     </div>
   </div>
@@ -702,7 +786,7 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
     <div class="foot-main">
       <div class="foot-brand">
         <a class="logo" href="/" aria-label="Scale St. home"><svg width="120" height="25" aria-hidden="true"><use href="#wm"></use></svg></a>
-        <p>Advisory, projects and staffing for rural hospitals and clinics.</p>
+        <p>Advisory, projects, and staffing for rural hospitals and clinics.</p>
       </div>
       <nav class="foot-col" aria-label="Services">
         <p class="foot-h">Services</p>
@@ -725,10 +809,10 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
       <nav class="foot-col" aria-label="Company">
         <p class="foot-h">Company</p>
         <ul>
-          <li><a href="/#advisor">Team</a></li>
+          <li><a href="/about">About us</a></li>
           <li><a href="/apprenticeship">Apprenticeship</a></li>
           <li><a href="/contact">Contact</a></li>
-          <li><a class="foot-login">Client login</a></li>
+          <li><a class="foot-login" href="/login">Client login</a></li>
         </ul>
       </nav>
     </div>
