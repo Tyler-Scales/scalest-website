@@ -11,10 +11,6 @@
 # go to the home page with a 302 (temporary), so the change can be undone cleanly.
 # ---------------------------------------------------------------------------
 [[redirects]]
-  from = "/about"
-  to = "/"
-  status = 302
-[[redirects]]
   from = "/model"
   to = "/"
   status = 302
