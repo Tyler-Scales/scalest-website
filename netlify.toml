@@ -28,7 +28,7 @@
   status = 302
 [[redirects]]
   from = "/rural-community-health"
-  to = "/"
+  to = "/rhtp"
   status = 302
 
 # ---------------------------------------------------------------------------
