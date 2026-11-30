@@ -347,8 +347,8 @@ h1 .ln:last-child { margin-top: 0.2em; }
 /* ---------- close ---------- */
 /* the blue is a box inside the page's width, not a band across it: the words and button above, the countryside along its foot */
 .close-box { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: var(--blue); color: var(--on-blue); }
-/* the drawing along the box's foot is his picture (countryside-town.png): white lines on nothing, so the blue shows through */
-.close .land { order: 2; display: block; width: 100%; max-width: none; height: auto; aspect-ratio: 2000 / 350; min-height: 104px; object-fit: cover; object-position: 50% 100%; opacity: 0.9; pointer-events: none; user-select: none; }
+/* the drawing along the box's foot is his picture (countryside-town-2.png): white lines on nothing, so the blue shows through */
+.close .land { order: 2; display: block; width: 100%; max-width: none; height: auto; aspect-ratio: 2752 / 530; min-height: 104px; object-fit: cover; object-position: 50% 100%; opacity: 0.9; pointer-events: none; user-select: none; }
 .close-in { position: relative; z-index: 1; order: 1; padding: clamp(28px, 5.5vw, 72px) clamp(18px, 4.5vw, 60px) clamp(16px, 2.5vw, 32px); }
 .close-in { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px); container-type: inline-size; }
 .close-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 56px; }
@@ -1037,7 +1037,7 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
 <section class="band close" id="start" aria-labelledby="close-title">
   <div class="wrap">
   <div class="close-box on-blue">
-    <img class="land" src="/img/countryside-town.png" alt="" width="2000" height="350" loading="lazy" decoding="async">
+    <img class="land" src="/img/countryside-town-2.png" alt="" width="2752" height="530" loading="lazy" decoding="async">
   <div class="close-in">
     <h2 class="jumble" id="close-title" data-state="mess"><span class="w w1">Rural</span> <span class="w w2">healthcare</span> <span class="w w3">leader,</span><span class="brk"></span> <span class="w w4">let&rsquo;s</span> <span class="w w5">bring</span> <span class="w w6">order</span> <span class="w w7">to</span> <span class="w w8">the</span> <span class="w w9"><span class="mark2">chaos</span><span class="stop">.</span></span><span class="brk"></span> <a class="w w10" href="/contact" aria-label="Contact us today">Contact</a> <a class="w w11" href="/contact" tabindex="-1" aria-hidden="true">us</a> <a class="w w12" href="/contact" tabindex="-1" aria-hidden="true">today</a></h2>
     <div class="close-sort">
@@ -1097,6 +1097,6 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
     </div>
   </div>
 </footer>
-<script src="/js/site.js?v=83b777f3dd" defer></script>
+<script src="/js/site.js?v=554bdf1996" defer></script>
 </body>
 </html>

@@ -43,7 +43,7 @@
     var next = jumble.dataset.state === 'mess' ? 'order' : 'mess';
     jumble.dataset.state = next;
     obtn.textContent = next === 'order' ? 'Revert to chaos' : 'Bring order';
-    $('hint2').classList.toggle('done', next === 'order');
+    $('hint2').classList.add('done');   /* like the hero's: once the button has been pressed, the arrow stays gone */
     if (reduce) return;
     Array.prototype.forEach.call(words, function (w, i) {
       w.style.transition = 'none';
