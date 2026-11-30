@@ -7,36 +7,61 @@
   command = "echo 'Static site: no build step'"
 
 # ---------------------------------------------------------------------------
-# 301s from the old Astro site's URLs to their new homes.
-# Netlify matches with or without a trailing slash. First match wins.
+# The site became one page and a contact page on 2026-11-30. The pages it replaced
+# go to the home page with a 302 (temporary), so the change can be undone cleanly.
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "/about"
+  to = "/"
+  status = 302
+[[redirects]]
+  from = "/model"
+  to = "/"
+  status = 302
+[[redirects]]
+  from = "/results"
+  to = "/"
+  status = 302
+[[redirects]]
+  from = "/fractional-transformation-officer"
+  to = "/"
+  status = 302
+[[redirects]]
+  from = "/rural-community-health"
+  to = "/"
+  status = 302
+
+# ---------------------------------------------------------------------------
+# 301s from the older Astro site's URLs. Those that pointed at a page that is now
+# gone point at the home page. First match wins.
 # ---------------------------------------------------------------------------
 [[redirects]]
   from = "/strategy"
-  to = "/fractional-transformation-officer"
+  to = "/"
   status = 301
 [[redirects]]
   from = "/implementation"
-  to = "/fractional-transformation-officer"
+  to = "/"
   status = 301
 [[redirects]]
   from = "/training"
-  to = "/rural-community-health#training"
+  to = "/"
   status = 301
 [[redirects]]
   from = "/ambient-ai-training"
-  to = "/rural-community-health#ambient-ai-adoption"
+  to = "/"
   status = 301
 [[redirects]]
   from = "/general-ai-training"
-  to = "/rural-community-health#training"
+  to = "/"
   status = 301
 [[redirects]]
   from = "/microsoft-ai-training"
-  to = "/rural-community-health#training"
+  to = "/"
   status = 301
 [[redirects]]
   from = "/courses"
-  to = "/rural-community-health#training"
+  to = "/"
   status = 301
 [[redirects]]
   from = "/who-we-serve"
@@ -44,7 +69,7 @@
   status = 301
 [[redirects]]
   from = "/government"
-  to = "/about#government"
+  to = "/"
   status = 301
 [[redirects]]
   from = "/speaking"
@@ -64,8 +89,8 @@
   status = 301
 
 # ---------------------------------------------------------------------------
-# Security headers. The CSP allows Google Fonts, the one inline script
-# (adds the "js" class; its hash is below), and form posts to this site
+# Security headers. The CSP allows Google Fonts, script files from this site only
+# (the pages have no inline script; the hash below is left from the old pages), and form posts to this site
 # (Netlify Forms), and frames from app.netlify.com (the review toolbar Netlify adds to
 # deploy previews only). If that inline script ever changes, update the hash:
 #   printf "%s" "<script body>" | openssl dgst -sha256 -binary | base64
@@ -85,7 +110,7 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
-# CSS and JS are linked with ?v=<content hash> (tools/sync.mjs), so they can be cached forever.
+# JS is linked with ?v=<content hash> (the build script), so it can be cached forever.
 [[headers]]
   for = "/css/*"
   [headers.values]
