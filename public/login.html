@@ -542,6 +542,7 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .lp-main { display: flex; flex-direction: column; min-width: 0; padding: 18px max(clamp(16px, 4vw, 56px), env(safe-area-inset-right, 0px)) 14px clamp(16px, 4vw, 56px); }
 .lp-brand { display: inline-flex; flex-direction: column; align-self: flex-start; gap: 3px; min-height: 44px; color: var(--ink); text-decoration: none; }
 .lp-brand:hover { color: var(--ink); }
+.lp-brand .lp-k { margin-left: 3px; }   /* the S of the wordmark curves in at its left, so a label set flush with it looks as if it sticks out; this lines the two up by eye */
 .lp-form { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; max-width: 26rem; margin: auto 0; padding-block: clamp(36px, 7vw, 64px); }
 .lp-form h1 { font-size: clamp(2.8rem, 6vw, 4.4rem); line-height: 1; }
 .lp-form .btn { align-self: stretch; margin-top: 8px; }
@@ -592,7 +593,7 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
       <h1>Sign in<span class="stop">.</span></h1>
       <p class="lede">Use your work Microsoft account.</p>
       <a class="btn primary big" href="#not-open">Sign in with Microsoft</a>
-      <p class="lp-note" id="not-open">Client login is not open yet. Until it is, reach your advisor through the <a href="/contact">contact page</a>.</p>
+      <p class="lp-note" id="not-open">Only for clients. If you&rsquo;re not a client yet, please <a href="/contact">reach out</a>.</p>
       <p class="lp-alt">Not a client yet? <a href="/contact">Let&rsquo;s talk</a></p>
     </div>
     <div class="lp-foot"><span>© 2026 Scale Street Solutions, LLC</span><a href="/">Back to scalestreet.com</a></div>
