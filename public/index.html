@@ -502,7 +502,7 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .thr-foot { padding: 14px clamp(18px, 3vw, 32px) clamp(18px, 3vw, 24px); color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
 @media (max-width: 699px) { .thr-res .btn { flex: 1 1 100%; } }
 .close-box.calm .close-in { align-items: flex-start; padding-bottom: clamp(8px, 1.5vw, 20px); }
-/* the founder strip on the home page: his photo beside two things he built */
+/* the strip about Tyler on the home page: his photo beside two things he built */
 .founder { padding-block: clamp(44px, 6vw, 76px); }
 .founder-in { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); align-items: center; gap: clamp(28px, 5vw, 72px); }
 .founder-pic { margin: 0 8px 8px 0; }
@@ -627,9 +627,6 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
         "@type": "Country",
         "name": "United States"
       },
-      "founder": {
-        "@id": "https://www.tylerswallace.com/#tyler"
-      },
       "sameAs": [
         "https://www.linkedin.com/in/tylerwallace/"
       ],
@@ -646,6 +643,9 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
         }
       ],
       "naics": "611430",
+      "employee": {
+        "@id": "https://www.tylerswallace.com/#tyler"
+      },
       "legalName": "Scale Street Solutions, LLC",
       "slogan": "Helping you manage all the things.",
       "knowsAbout": [
@@ -938,24 +938,9 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
     <h3 class="sub">Our AI credentials</h3>
     <ul class="ai-how creds eg" aria-label="Our AI credentials">
       <li><span class="seal" aria-hidden="true"><span class="seal-k">Anthropic</span><b>Claude</b><span class="seal-s">Architect</span></span><h3>Claude Certified Architect &ndash; Professional</h3></li>
-      <li><span class="seal" aria-hidden="true"><span class="seal-k">Microsoft</span><b>AI</b><span class="seal-s">Architect</span></span><h3>Microsoft Certified: Agentic AI Business Solutions Architect Expert</h3></li>
+      <li><span class="seal" aria-hidden="true"><span class="seal-k">Microsoft</span><b>AI</b><span class="seal-s">Architect</span></span><h3>Agentic AI Business Solutions Architect Expert</h3></li>
       <li><span class="seal" aria-hidden="true"><span class="seal-k">Microsoft</span><b>MCT</b><span class="seal-s">Trainer</span></span><h3>Microsoft Certified Trainer</h3></li>
     </ul>
-  </div>
-</section>
-
-<section class="band founder" id="founder" aria-labelledby="founder-title">
-  <div class="wrap founder-in">
-    <figure class="founder-pic"><img loading="lazy" decoding="async" src="/img/tyler-portrait@2x.jpg" alt="Tyler Wallace, Ph.D., founder of Scale St., standing beside a brick wall." width="860" height="1075"></figure>
-    <div class="founder-copy">
-      <h2 id="founder-title">Meet <span class="hl">the founder</span><span class="stop">.</span></h2>
-      <p class="lede">Tyler Wallace, Ph.D., founded Scale St. and leads the work.</p>
-      <ul class="ai-how eg">
-        <li><h3>Built Microsoft&rsquo;s AI training for rural hospitals</h3><p>Wrote and presented Microsoft&rsquo;s AI Learning Path for Rural and Community Healthcare.</p></li>
-        <li><h3>Built the nation&rsquo;s first rural health AI certification</h3><p>The AI-PRH certification, with HomeTown Health University.</p></li>
-      </ul>
-      <a class="textlink" href="/about#team">More about Tyler and the team</a>
-    </div>
   </div>
 </section>
 
@@ -1069,6 +1054,21 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
       <li><img loading="lazy" decoding="async" src="/img/logos/pope-international.webp" alt="Pope International" width="360" height="102"></li>
       <li><img loading="lazy" decoding="async" src="/img/logos/hope-for-georgia-moms.webp" alt="Hope for Georgia Moms" width="360" height="108"></li>
     </ul>
+  </div>
+</section>
+
+<section class="band founder" id="founder" aria-labelledby="founder-title">
+  <div class="wrap founder-in">
+    <figure class="founder-pic"><img loading="lazy" decoding="async" src="/img/tyler-portrait@2x.jpg" alt="Tyler Wallace, Ph.D., Principal Consultant at Scale St., standing beside a brick wall." width="860" height="1075"></figure>
+    <div class="founder-copy">
+      <h2 id="founder-title">Tyler Wallace, Ph.D., <span class="hl">Principal Consultant</span><span class="stop">.</span></h2>
+      <p class="lede">Tyler leads the work at Scale St.</p>
+      <ul class="ai-how eg">
+        <li><h3>Built Microsoft&rsquo;s AI training for rural hospitals</h3><p>Wrote and presented Microsoft&rsquo;s AI Learning Path for Rural and Community Healthcare.</p></li>
+        <li><h3>Built the nation&rsquo;s first rural health AI certification</h3><p>The AI-PRH certification, with HomeTown Health University.</p></li>
+      </ul>
+      <a class="textlink" href="/about#team">More about Tyler and the team</a>
+    </div>
   </div>
 </section>
 
