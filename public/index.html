@@ -78,11 +78,11 @@ button { font: inherit; color: inherit; }
 .band { padding-block: clamp(56px, 8vw, 104px); }
 .logo-strip { padding-block: clamp(32px, 4.5vw, 52px); }
 .logo-note { margin: 0 0 clamp(12px, 2vw, 20px); font: 400 0.75rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.logo-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 16px; }   /* fifteen logos: three across, then five across */
+.logo-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }   /* fourteen logos: two rows of seven wherever there is room, two across on a phone */
 .logo-grid li { display: grid; place-items: center; min-height: 84px; padding: 10px 8px; }
 .logo-grid img { width: auto; height: auto; max-width: min(100%, 136px); max-height: 50px; object-fit: contain; filter: grayscale(1); opacity: 0.8; }
 .logo-grid li:hover img { filter: none; opacity: 1; }
-@media (min-width: 760px) { .logo-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .logo-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px 10px; } .logo-grid li { padding-inline: 2px; } }
 @media (min-width: 1000px) { .logo-grid li { min-height: 96px; } }
 .eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
 .lede { color: var(--body); font-size: clamp(1.05rem, 1.7vw, 1.25rem); line-height: 1.5; }
@@ -124,7 +124,7 @@ button { font: inherit; color: inherit; }
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: hidden; overflow: clip; background: var(--paper); }
 .hero-in { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(18px, 2.2vw, 26px); padding-block: clamp(36px, 5.5vw, 72px) clamp(40px, 5vw, 64px); }
-h1 { font-weight: 900; font-size: clamp(2.6rem, 13vw, 6rem); line-height: 0.92; letter-spacing: -0.025em; }
+h1 { font-weight: 900; font-size: clamp(2.2rem, 10.5vw, 4.5rem); line-height: 0.94; letter-spacing: -0.02em; }
 h1 .ln { display: block; }
 h1 .ln:last-child { margin-top: 0.2em; }
 .hero h1 { margin-bottom: 0.1em; }
@@ -165,16 +165,16 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .r0 { --r: 0; } .r1 { --r: 1; } .r2 { --r: 2; } .r3 { --r: 3; }
 
 @media (min-width: 760px) {
-  h1 { font-size: clamp(3.5rem, 7.4vw, 7.25rem); }
-  .lot { height: 290px; --k: 0.72; }
+  h1 { font-size: clamp(2.9rem, 5.6vw, 5.4rem); }
+  .lot { height: 290px; --k: 0.62; }
   .street { left: calc(var(--c) * 25%); top: 0; width: 25%; height: 100%; }
   .thing { left: var(--mx); top: calc(var(--my) * var(--k)); max-width: none; padding: 9px 13px; font-size: 0.9375rem; }
   .thing.low { top: var(--my); }
   .lot[data-state="sorted"] .thing { left: calc(var(--c) * 25% + 24px); top: calc(52px + var(--r) * 56px); }
   .tick { left: calc(var(--c) * 25% + 8px); top: calc(52px + var(--r) * 56px + 19px); width: 16px; }
 }
-@media (min-width: 1000px) { .lot { --k: 0.86; } }
-@media (min-width: 1300px) { .lot { --k: 1; } }
+@media (min-width: 1000px) { .lot { --k: 0.72; } }
+@media (min-width: 1300px) { .lot { --k: 0.84; } }
 
 /* ---------- the leader at the centre: a plain diagram, drawn like the hero's signs and things ---------- */
 .cross { display: grid; grid-template-columns: minmax(0, 1fr) clamp(18px, 6vw, 84px) minmax(0, 1fr) clamp(18px, 6vw, 84px) minmax(0, 1fr); grid-template-rows: auto clamp(26px, 4vw, 48px) auto clamp(26px, 4vw, 48px) auto; max-width: 1000px; margin-inline: auto; }
@@ -439,7 +439,7 @@ h1 .ln:last-child { margin-top: 0.2em; }
 
 /* ---------- pages of their own: RHTP and the apprenticeship ---------- */
 .page-head { padding-block: clamp(40px, 6vw, 84px) clamp(48px, 6vw, 80px); }
-.page-head h1 { font-size: clamp(2.5rem, 9vw, 6rem); line-height: 0.98; }
+.page-head h1 { font-size: clamp(2.2rem, 7.4vw, 4.6rem); line-height: 1; }
 .page-head .lede { max-width: 42rem; margin-top: clamp(18px, 2.4vw, 28px); }
 .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); margin-top: clamp(32px, 4.5vw, 56px); }
 .way { position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: clamp(18px, 2.4vw, 28px); padding-right: 84px; border-radius: 8px; background: var(--blue); color: var(--on-blue); text-decoration: none; transition: transform .15s, box-shadow .15s; }
@@ -1037,7 +1037,6 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
       <li><img loading="lazy" decoding="async" src="/img/logos/georgia-nurses-association.webp" alt="Georgia Nurses Association" width="360" height="109"></li>
       <li><img loading="lazy" decoding="async" src="/img/logos/microsoft.webp" alt="Microsoft" width="360" height="77"></li>
       <li><img loading="lazy" decoding="async" src="/img/logos/usaid.jpg" alt="USAID" width="360" height="216"></li>
-      <li><img loading="lazy" decoding="async" src="/img/logos/university-of-georgia.webp" alt="University of Georgia" width="278" height="120"></li>
       <li><img loading="lazy" decoding="async" src="/img/logos/athens-technical-college.webp" alt="Athens Technical College" width="290" height="120"></li>
       <li><img loading="lazy" decoding="async" src="/img/logos/pope-international.webp" alt="Pope International" width="360" height="102"></li>
       <li><img loading="lazy" decoding="async" src="/img/logos/hope-for-georgia-moms.webp" alt="Hope for Georgia Moms" width="360" height="108"></li>
