@@ -556,6 +556,7 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .lp-main { display: flex; flex-direction: column; min-width: 0; padding: 18px max(clamp(16px, 4vw, 56px), env(safe-area-inset-right, 0px)) 14px clamp(16px, 4vw, 56px); }
 .lp-brand { display: inline-flex; flex-direction: column; align-self: flex-start; gap: 3px; min-height: 44px; color: var(--ink); text-decoration: none; }
 .lp-brand:hover { color: var(--ink); }
+.lp-brand .lp-k { margin-left: 3px; }   /* the S of the wordmark curves in at its left, so a label set flush with it looks as if it sticks out; this lines the two up by eye */
 .lp-form { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; max-width: 26rem; margin: auto 0; padding-block: clamp(36px, 7vw, 64px); }
 .lp-form h1 { font-size: clamp(2.8rem, 6vw, 4.4rem); line-height: 1; }
 .lp-form .btn { align-self: stretch; margin-top: 8px; }
@@ -900,6 +901,37 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
   </div>
 </section>
 
+<section class="band ai-band" id="ai" aria-labelledby="ai-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="ai-title">Put AI <span class="hl">to work</span><span class="stop">.</span></h2>
+      <p class="lede">Scale St. is an AI-forward firm. We use AI in our own work, and we help rural healthcare leaders put it to work in theirs.</p>
+    </div>
+    <div class="ask" id="ask" data-state="ready">
+      <div class="ask-top">
+        <span class="ask-k">Ask AI to</span>
+      </div>
+      <div class="ask-body" aria-hidden="true">
+        <p class="ask-line"><span id="askText">summarize this week&rsquo;s RHTP updates</span><i class="caret"></i></p>
+      </div>
+      <div class="ask-pick">
+        <span class="ask-k">Try one</span>
+        <button class="pick done" type="button" aria-pressed="true" data-ask="summarize this week&rsquo;s RHTP updates" aria-label="Updates: ask AI to summarize this week&rsquo;s RHTP updates"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Updates</button>
+        <button class="pick" type="button" aria-pressed="false" data-ask="draft the monthly RHTP status report" aria-label="Status report: ask AI to draft the monthly RHTP status report"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Status report</button>
+        <button class="pick" type="button" aria-pressed="false" data-ask="write the RHTP briefing for the board" aria-label="Board briefing: ask AI to write the RHTP briefing for the board"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Board briefing</button>
+        <button class="pick" type="button" aria-pressed="false" data-ask="draft the RHTP budget narrative" aria-label="Budget: ask AI to draft the RHTP budget narrative"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Budget</button>
+        <button class="pick" type="button" aria-pressed="false" data-ask="lay out the RHTP project timeline" aria-label="Timeline: ask AI to lay out the RHTP project timeline"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Timeline</button>
+      </div>
+    </div>
+    <h3 class="sub">Our AI credentials</h3>
+    <ul class="ai-how creds eg" aria-label="Our AI credentials">
+      <li><span class="seal" aria-hidden="true"><span class="seal-k">Anthropic</span><b>Claude</b><span class="seal-s">Architect</span></span><h3>Claude Certified Architect &ndash; Professional</h3></li>
+      <li><span class="seal" aria-hidden="true"><span class="seal-k">Microsoft</span><b>AI</b><span class="seal-s">Architect</span></span><h3>Microsoft Certified: Agentic AI Business Solutions Architect Expert</h3></li>
+      <li><span class="seal-pic" aria-hidden="true"><img loading="lazy" decoding="async" src="/img/mct-badge.png" alt="" width="300" height="300"></span><h3>Microsoft Certified Trainer</h3></li>
+    </ul>
+  </div>
+</section>
+
 <section class="band street-band" id="street" aria-labelledby="street-title">
   <div class="wrap">
     <div class="head">
@@ -959,37 +991,6 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
         </div>
       </figure>
     </div>
-  </div>
-</section>
-
-<section class="band ai-band" id="ai" aria-labelledby="ai-title">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="ai-title">Put AI <span class="hl">to work</span><span class="stop">.</span></h2>
-      <p class="lede">Scale St. is an AI-forward firm. We use AI in our own work, and we help rural healthcare leaders put it to work in theirs.</p>
-    </div>
-    <div class="ask" id="ask" data-state="ready">
-      <div class="ask-top">
-        <span class="ask-k">Ask AI to</span>
-      </div>
-      <div class="ask-body" aria-hidden="true">
-        <p class="ask-line"><span id="askText">summarize this week&rsquo;s RHTP updates</span><i class="caret"></i></p>
-      </div>
-      <div class="ask-pick">
-        <span class="ask-k">Try one</span>
-        <button class="pick done" type="button" aria-pressed="true" data-ask="summarize this week&rsquo;s RHTP updates" aria-label="Updates: ask AI to summarize this week&rsquo;s RHTP updates"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Updates</button>
-        <button class="pick" type="button" aria-pressed="false" data-ask="draft the monthly RHTP status report" aria-label="Status report: ask AI to draft the monthly RHTP status report"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Status report</button>
-        <button class="pick" type="button" aria-pressed="false" data-ask="write the RHTP briefing for the board" aria-label="Board briefing: ask AI to write the RHTP briefing for the board"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Board briefing</button>
-        <button class="pick" type="button" aria-pressed="false" data-ask="draft the RHTP budget narrative" aria-label="Budget: ask AI to draft the RHTP budget narrative"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Budget</button>
-        <button class="pick" type="button" aria-pressed="false" data-ask="lay out the RHTP project timeline" aria-label="Timeline: ask AI to lay out the RHTP project timeline"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Timeline</button>
-      </div>
-    </div>
-    <h3 class="sub">Our AI credentials</h3>
-    <ul class="ai-how creds eg" aria-label="Our AI credentials">
-      <li><span class="seal" aria-hidden="true"><span class="seal-k">Anthropic</span><b>Claude</b><span class="seal-s">Architect</span></span><h3>Claude Certified Architect &ndash; Professional</h3></li>
-      <li><span class="seal" aria-hidden="true"><span class="seal-k">Microsoft</span><b>AI</b><span class="seal-s">Architect</span></span><h3>Microsoft Certified: Agentic AI Business Solutions Architect Expert</h3></li>
-      <li><span class="seal-pic" aria-hidden="true"><img loading="lazy" decoding="async" src="/img/mct-badge.png" alt="" width="300" height="300"></span><h3>Microsoft Certified Trainer</h3></li>
-    </ul>
   </div>
 </section>
 
