@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact | Scale St.</title>
+<title>Contact Scale St. | Rural hospital and clinic advisory</title>
 <meta name="description" content="Tell Scale St. what is on your list. We help rural hospital and clinic leaders stay on top of every project.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://scalestreet.com/contact">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scale St.">
 <meta property="og:url" content="https://scalestreet.com/contact">
-<meta property="og:title" content="Contact | Scale St.">
+<meta property="og:title" content="Contact Scale St. | Rural hospital and clinic advisory">
 <meta property="og:description" content="Tell Scale St. what is on your list. We help rural hospital and clinic leaders stay on top of every project.">
 <meta property="og:image" content="https://scalestreet.com/og-all-the-things.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Contact | Scale St.">
+<meta name="twitter:title" content="Contact Scale St. | Rural hospital and clinic advisory">
 <meta name="twitter:description" content="Tell Scale St. what is on your list. We help rural hospital and clinic leaders stay on top of every project.">
 <meta name="twitter:image" content="https://scalestreet.com/og-all-the-things.png">
 <meta name="theme-color" content="#ffffff">
@@ -313,14 +313,12 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .ai-how li { display: flex; flex-direction: column; gap: 6px; padding-block: 16px; border-top: 2px solid var(--ink); }
 .ai-how h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.15; }
 .ai-how p { color: var(--body); font-size: 1rem; }
-/* his three AI credentials: a mark over each name. The first two marks are plain ones made for this page; the third is Microsoft's own MCT badge */
+/* his three AI credentials: a mark over each name. All three marks are plain ones made for this page, in one style; none is an issuer's own badge */
 .creds li { gap: 8px; padding-top: 22px; }
 .seal { display: grid; place-content: center; justify-items: center; gap: 3px; width: 104px; height: 104px; margin: 0 6px 16px 0; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--paper); box-shadow: 5px 5px 0 var(--blue); text-align: center; }
 .seal-k { font: 500 0.5625rem/1.2 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .seal b { font: 900 1.45rem/1 var(--display); letter-spacing: -0.01em; }
 .seal-s { font: 600 0.6875rem/1.2 var(--text); }
-.seal-pic { display: block; width: 104px; height: 104px; margin: 0 6px 16px 0; }
-.seal-pic img { display: block; width: 164px; height: 164px; max-width: none; margin: -30px 0 0 -30px; }
 @media (min-width: 640px) { .ask-line { min-height: 1.12em; } }
 @media (max-width: 759px) { .ai-how { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
@@ -408,6 +406,7 @@ h1 .ln:last-child { margin-top: 0.2em; }
 @container (max-width: 440px) { .close .sw { --w: 86px; --h: 48px; gap: 10px; font-size: 1.2rem; } .close .hint svg { width: 54px; height: 26px; } .close .hint-txt { font-size: 1.6rem; } }
 @container (max-width: 340px) { .close-sort { gap: 6px; } .close .sw { --w: 76px; --h: 44px; gap: 8px; font-size: 1.1rem; } .close .hint svg { width: 40px; height: 19px; } .close .hint-txt { font-size: 1.35rem; } }
 @media (min-width: 680px) { .close-sort { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 14px; } .close-sort .sw { grid-column: 2; } .close .hint { grid-column: 3; justify-self: start; } }
+.cform-band h1 { font-size: clamp(2.3rem, 7vw, 5rem); line-height: 1.02; letter-spacing: -0.025em; }   /* on the contact page the form's heading is the top heading, set like any section's */
 .cform { display: flex; flex-direction: column; gap: 20px; max-width: 46rem; }
 .cf-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 @media (min-width: 640px) { .cf-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -418,6 +417,10 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .cf-note { color: var(--muted); font-size: 0.9375rem; }
 .cf-note:empty { display: none; }
 .cf-end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+/* the form's own check that a person is sending it: Send stays off until the switch is on Human. No picture puzzle, no outside script, no cookie */
+.cf-human { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+.btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+.btn[disabled]:hover { transform: none; box-shadow: none; }
 .cf-back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .close .stop { color: var(--on-blue-dot); }
 .close .lede { color: var(--on-blue-soft); margin-top: 18px; }
@@ -499,6 +502,15 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .thr-foot { padding: 14px clamp(18px, 3vw, 32px) clamp(18px, 3vw, 24px); color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
 @media (max-width: 699px) { .thr-res .btn { flex: 1 1 100%; } }
 .close-box.calm .close-in { align-items: flex-start; padding-bottom: clamp(8px, 1.5vw, 20px); }
+/* the founder strip on the home page: his photo beside two things he built */
+.founder { padding-block: clamp(44px, 6vw, 76px); }
+.founder-in { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); align-items: center; gap: clamp(28px, 5vw, 72px); }
+.founder-pic { margin: 0 8px 8px 0; }
+.founder-pic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; box-shadow: 8px 8px 0 var(--blue); }
+.founder-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+.founder h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+.founder .ai-how { grid-template-columns: repeat(2, minmax(0, 1fr)); align-self: stretch; margin-top: 6px; }
+@media (max-width: 699px) { .founder-in { grid-template-columns: minmax(0, 1fr); } .founder-pic { max-width: 190px; } .founder .ai-how { grid-template-columns: minmax(0, 1fr); } }
 .split.from-top { align-items: flex-start; }
 .offers { flex: 1 1 380px; }
 .rule { flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px; margin: 0 8px 8px 0; padding: clamp(20px, 2.8vw, 32px); border: 1.5px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 8px 8px 0 var(--blue); }
@@ -585,6 +597,27 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": "https://scalestreet.com/contact#webpage",
+      "url": "https://scalestreet.com/contact",
+      "name": "Contact Scale St. | Rural hospital and clinic advisory",
+      "description": "Tell Scale St. what is on your list. We help rural hospital and clinic leaders stay on top of every project.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://scalestreet.com/#website"
+      },
+      "about": {
+        "@id": "https://scalestreet.com/#org"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -609,12 +642,12 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
 <section class="band cform-band" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <div class="head">
-      <h2 id="contact-title">Tell us about <span class="hl">all the things</span><span class="stop">.</span></h2>
+      <h1 id="contact-title">Tell us about <span class="hl">all the things</span><span class="stop">.</span></h1>
       <p class="lede">Send a few details and we will be in touch.</p>
     </div>
     <form class="cform" name="contact" method="POST" action="/contact-thanks" data-netlify="true" netlify-honeypot="company-website">
       <input type="hidden" name="form-name" value="contact">
-      <p hidden><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+      <p hidden><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" value="robot"></label></p>
       <div class="cf-two">
         <label class="cf-f"><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
         <label class="cf-f"><span>Work email</span><input type="email" name="email" autocomplete="email" required></label>
@@ -625,8 +658,13 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
       </div>
       <label class="cf-f"><span>What is on your list?</span><textarea name="message" rows="5"></textarea></label>
       <p class="cf-note">Please leave out patient information. See our <a href="/privacy">privacy policy</a>.</p>
+      <div class="cf-human">
+        <button class="sw" id="humanSw" type="button" role="switch" aria-checked="false" aria-label="I am a human, not a robot"><span class="sw-l a" aria-hidden="true">Robot</span><span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span><span class="sw-l b" aria-hidden="true">Human</span></button>
+        <span class="cf-note" id="humanNote" role="status">Flip to Human to send.</span>
+      </div>
+      <noscript><p class="cf-note">This form needs JavaScript turned on to send.</p></noscript>
       <div class="cf-end">
-        <button class="btn primary" type="submit">Send</button>
+        <button class="btn primary" type="submit" disabled>Send</button>
         <a class="cf-back" href="/">Back to the home page</a>
       </div>
     </form>
@@ -676,5 +714,6 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
     </div>
   </div>
 </footer>
+<script src="/js/contact.js?v=6f3c5fb232" defer></script>
 </body>
 </html>

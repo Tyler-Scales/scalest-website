@@ -313,14 +313,12 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .ai-how li { display: flex; flex-direction: column; gap: 6px; padding-block: 16px; border-top: 2px solid var(--ink); }
 .ai-how h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.15; }
 .ai-how p { color: var(--body); font-size: 1rem; }
-/* his three AI credentials: a mark over each name. The first two marks are plain ones made for this page; the third is Microsoft's own MCT badge */
+/* his three AI credentials: a mark over each name. All three marks are plain ones made for this page, in one style; none is an issuer's own badge */
 .creds li { gap: 8px; padding-top: 22px; }
 .seal { display: grid; place-content: center; justify-items: center; gap: 3px; width: 104px; height: 104px; margin: 0 6px 16px 0; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--paper); box-shadow: 5px 5px 0 var(--blue); text-align: center; }
 .seal-k { font: 500 0.5625rem/1.2 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .seal b { font: 900 1.45rem/1 var(--display); letter-spacing: -0.01em; }
 .seal-s { font: 600 0.6875rem/1.2 var(--text); }
-.seal-pic { display: block; width: 104px; height: 104px; margin: 0 6px 16px 0; }
-.seal-pic img { display: block; width: 164px; height: 164px; max-width: none; margin: -30px 0 0 -30px; }
 @media (min-width: 640px) { .ask-line { min-height: 1.12em; } }
 @media (max-width: 759px) { .ai-how { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
@@ -408,6 +406,7 @@ h1 .ln:last-child { margin-top: 0.2em; }
 @container (max-width: 440px) { .close .sw { --w: 86px; --h: 48px; gap: 10px; font-size: 1.2rem; } .close .hint svg { width: 54px; height: 26px; } .close .hint-txt { font-size: 1.6rem; } }
 @container (max-width: 340px) { .close-sort { gap: 6px; } .close .sw { --w: 76px; --h: 44px; gap: 8px; font-size: 1.1rem; } .close .hint svg { width: 40px; height: 19px; } .close .hint-txt { font-size: 1.35rem; } }
 @media (min-width: 680px) { .close-sort { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 14px; } .close-sort .sw { grid-column: 2; } .close .hint { grid-column: 3; justify-self: start; } }
+.cform-band h1 { font-size: clamp(2.3rem, 7vw, 5rem); line-height: 1.02; letter-spacing: -0.025em; }   /* on the contact page the form's heading is the top heading, set like any section's */
 .cform { display: flex; flex-direction: column; gap: 20px; max-width: 46rem; }
 .cf-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 @media (min-width: 640px) { .cf-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -418,6 +417,10 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .cf-note { color: var(--muted); font-size: 0.9375rem; }
 .cf-note:empty { display: none; }
 .cf-end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+/* the form's own check that a person is sending it: Send stays off until the switch is on Human. No picture puzzle, no outside script, no cookie */
+.cf-human { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+.btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+.btn[disabled]:hover { transform: none; box-shadow: none; }
 .cf-back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .close .stop { color: var(--on-blue-dot); }
 .close .lede { color: var(--on-blue-soft); margin-top: 18px; }
@@ -499,6 +502,15 @@ h1 .ln:last-child { margin-top: 0.2em; }
 .thr-foot { padding: 14px clamp(18px, 3vw, 32px) clamp(18px, 3vw, 24px); color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
 @media (max-width: 699px) { .thr-res .btn { flex: 1 1 100%; } }
 .close-box.calm .close-in { align-items: flex-start; padding-bottom: clamp(8px, 1.5vw, 20px); }
+/* the founder strip on the home page: his photo beside two things he built */
+.founder { padding-block: clamp(44px, 6vw, 76px); }
+.founder-in { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); align-items: center; gap: clamp(28px, 5vw, 72px); }
+.founder-pic { margin: 0 8px 8px 0; }
+.founder-pic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; box-shadow: 8px 8px 0 var(--blue); }
+.founder-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+.founder h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+.founder .ai-how { grid-template-columns: repeat(2, minmax(0, 1fr)); align-self: stretch; margin-top: 6px; }
+@media (max-width: 699px) { .founder-in { grid-template-columns: minmax(0, 1fr); } .founder-pic { max-width: 190px; } .founder .ai-how { grid-template-columns: minmax(0, 1fr); } }
 .split.from-top { align-items: flex-start; }
 .offers { flex: 1 1 380px; }
 .rule { flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px; margin: 0 8px 8px 0; padding: clamp(20px, 2.8vw, 32px); border: 1.5px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 8px 8px 0 var(--blue); }
@@ -927,8 +939,23 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
     <ul class="ai-how creds eg" aria-label="Our AI credentials">
       <li><span class="seal" aria-hidden="true"><span class="seal-k">Anthropic</span><b>Claude</b><span class="seal-s">Architect</span></span><h3>Claude Certified Architect &ndash; Professional</h3></li>
       <li><span class="seal" aria-hidden="true"><span class="seal-k">Microsoft</span><b>AI</b><span class="seal-s">Architect</span></span><h3>Microsoft Certified: Agentic AI Business Solutions Architect Expert</h3></li>
-      <li><span class="seal-pic" aria-hidden="true"><img loading="lazy" decoding="async" src="/img/mct-badge.png" alt="" width="300" height="300"></span><h3>Microsoft Certified Trainer</h3></li>
+      <li><span class="seal" aria-hidden="true"><span class="seal-k">Microsoft</span><b>MCT</b><span class="seal-s">Trainer</span></span><h3>Microsoft Certified Trainer</h3></li>
     </ul>
+  </div>
+</section>
+
+<section class="band founder" id="founder" aria-labelledby="founder-title">
+  <div class="wrap founder-in">
+    <figure class="founder-pic"><img loading="lazy" decoding="async" src="/img/tyler-portrait@2x.jpg" alt="Tyler Wallace, Ph.D., founder of Scale St., standing beside a brick wall." width="860" height="1075"></figure>
+    <div class="founder-copy">
+      <h2 id="founder-title">Meet <span class="hl">the founder</span><span class="stop">.</span></h2>
+      <p class="lede">Tyler Wallace, Ph.D., founded Scale St. and leads the work.</p>
+      <ul class="ai-how eg">
+        <li><h3>Built Microsoft&rsquo;s AI training for rural hospitals</h3><p>Wrote and presented Microsoft&rsquo;s AI Learning Path for Rural and Community Healthcare.</p></li>
+        <li><h3>Built the nation&rsquo;s first rural health AI certification</h3><p>The AI-PRH certification, with HomeTown Health University.</p></li>
+      </ul>
+      <a class="textlink" href="/about#team">More about Tyler and the team</a>
+    </div>
   </div>
 </section>
 
@@ -1025,7 +1052,7 @@ footer { border-top: 1.5px solid var(--ink); background: var(--paper); }
 
 <section class="logo-strip" id="worked-with" aria-label="Organizations we have worked with">
   <div class="wrap">
-    <p class="logo-note">Our client list and growing&hellip;</p>
+    <p class="logo-note">Organizations we&rsquo;ve worked with&hellip;</p>
     <ul class="logo-grid">
       <li><img loading="lazy" decoding="async" src="/img/logos/piedmont-healthcare.webp" alt="Piedmont Healthcare" width="261" height="120"></li>
       <li><img loading="lazy" decoding="async" src="/img/logos/bon-secours-mercy-health.webp" alt="Bon Secours Mercy Health" width="360" height="73"></li>
