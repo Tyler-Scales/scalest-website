@@ -2,16 +2,16 @@
   var $ = function (id) { return document.getElementById(id); };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* the things: a mess that stays a mess until the visitor presses the button */
+  /* the things: a mess that stays a mess until the visitor flips the switch */
   var hero = $('hero'), lot = $('lot'), btn = $('sortBtn');
   function set(state) {
     lot.dataset.state = state;
     hero.dataset.state = state;
     var sorted = state === 'sorted';
-    btn.textContent = sorted ? 'Revert to chaos' : 'Bring order';
+    btn.setAttribute('aria-checked', sorted ? 'true' : 'false');
   }
   btn.addEventListener('click', function () {
-    $('hint').classList.add('done');
+    $('hint').classList.add('done'); btn.classList.add('used');
     set(lot.dataset.state === 'sorted' ? 'mess' : 'sorted');
   });
 
@@ -42,7 +42,7 @@
     var was = Array.prototype.map.call(words, function (w) { return [w.offsetLeft, w.offsetTop]; });
     var next = jumble.dataset.state === 'mess' ? 'order' : 'mess';
     jumble.dataset.state = next;
-    obtn.textContent = next === 'order' ? 'Revert to chaos' : 'Bring order';
+    obtn.setAttribute('aria-checked', next === 'order' ? 'true' : 'false'); obtn.classList.add('used');
     $('hint2').classList.add('done');   /* like the hero's: once the button has been pressed, the arrow stays gone */
     if (reduce) return;
     Array.prototype.forEach.call(words, function (w, i) {
