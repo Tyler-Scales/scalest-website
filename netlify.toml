@@ -7,57 +7,45 @@
   command = "echo 'Static site: no build step'"
 
 # ---------------------------------------------------------------------------
-# The site became one page and a contact page on 2026-11-30. The pages it replaced
-# go to the home page with a 302 (temporary), so the change can be undone cleanly.
-# ---------------------------------------------------------------------------
-[[redirects]]
-  from = "/model"
-  to = "/"
-  status = 302
-[[redirects]]
-  from = "/results"
-  to = "/"
-  status = 302
-[[redirects]]
-  from = "/fractional-transformation-officer"
-  to = "/"
-  status = 302
-[[redirects]]
-  from = "/rural-community-health"
-  to = "/rhtp"
-  status = 302
-
-# ---------------------------------------------------------------------------
-# 301s from the older Astro site's URLs. Those that pointed at a page that is now
-# gone point at the home page. First match wins.
+# 301s from older versions of the site to their current homes.
+# Netlify matches with or without a trailing slash. First match wins.
 # ---------------------------------------------------------------------------
 [[redirects]]
   from = "/strategy"
-  to = "/"
+  to = "/health-systems"
   status = 301
 [[redirects]]
   from = "/implementation"
-  to = "/"
+  to = "/health-systems"
   status = 301
 [[redirects]]
   from = "/training"
-  to = "/"
+  to = "/associations#training"
   status = 301
 [[redirects]]
   from = "/ambient-ai-training"
-  to = "/"
+  to = "/health-systems#adoption"
   status = 301
 [[redirects]]
   from = "/general-ai-training"
-  to = "/"
+  to = "/associations#training"
   status = 301
 [[redirects]]
   from = "/microsoft-ai-training"
-  to = "/"
+  to = "/associations#training"
   status = 301
 [[redirects]]
   from = "/courses"
-  to = "/"
+  to = "/associations#training"
+  status = 301
+# Pages of the Nov 2026 site retired on 2026-12-09, when the site became AI-led (content/scalestreet/BUSINESS_MODEL.md).
+[[redirects]]
+  from = "/fractional-transformation-officer"
+  to = "/health-systems"
+  status = 301
+[[redirects]]
+  from = "/model"
+  to = "/about"
   status = 301
 [[redirects]]
   from = "/who-we-serve"
@@ -65,7 +53,7 @@
   status = 301
 [[redirects]]
   from = "/government"
-  to = "/"
+  to = "/about#government"
   status = 301
 [[redirects]]
   from = "/speaking"
@@ -79,14 +67,23 @@
   from = "/sitemap-0.xml"
   to = "/sitemap.xml"
   status = 301
+# Pages of the Dec 2026 "all the things" site that did not come back (archived as git tag archive/all-the-things-2026-12).
+[[redirects]]
+  from = "/login"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/llms.txt"
+  to = "/"
+  status = 301
 [[redirects]]
   from = "/admin/*"
   to = "/"
   status = 301
 
 # ---------------------------------------------------------------------------
-# Security headers. The CSP allows Google Fonts, script files from this site only
-# (the pages have no inline script; the hash below is left from the old pages), and form posts to this site
+# Security headers. The CSP allows Google Fonts, the one inline script
+# (adds the "js" class; its hash is below), and form posts to this site
 # (Netlify Forms), and frames from app.netlify.com (the review toolbar Netlify adds to
 # deploy previews only). If that inline script ever changes, update the hash:
 #   printf "%s" "<script body>" | openssl dgst -sha256 -binary | base64
@@ -106,7 +103,7 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
-# JS is linked with ?v=<content hash> (the build script), so it can be cached forever.
+# CSS and JS are linked with ?v=<content hash> (tools/sync.mjs), so they can be cached forever.
 [[headers]]
   for = "/css/*"
   [headers.values]
