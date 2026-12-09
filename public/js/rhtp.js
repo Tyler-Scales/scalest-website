@@ -28,7 +28,7 @@
   }
   /* what the federal grant rules say for each stretch. Never what "your policy" says: a hospital's own policy can differ, and we have not read it */
   var SAY = {
-    1: ['A micro-purchase', '<strong>No quotes needed under the federal grant rules,</strong> as long as the price is reasonable and the reason is on file. With Scale St. that is a quick project or monthly advisory, at a fixed price.', 'Ask for a fixed price'],
+    1: ['A micro-purchase', '<strong>No quotes needed under the federal grant rules,</strong> as long as the price is reasonable and the reason is on file. With Scale Street that is a quick project or monthly advisory, at a fixed price.', 'Ask for a fixed price'],
     2: ['A small purchase', '<strong>The federal grant rules call for price quotes</strong> from more than one qualified source, and no formal bid. Ask us for ours: a written scope and price to set beside the others.', 'Ask for a quote'],
     3: ['A formal bid', '<strong>The federal grant rules call for sealed bids or proposals,</strong> with public notice. For larger initiatives and staffing, send us the RFP and we respond.', 'Send us your RFP']
   };
