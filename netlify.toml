@@ -7,36 +7,45 @@
   command = "echo 'Static site: no build step'"
 
 # ---------------------------------------------------------------------------
-# 301s from the old Astro site's URLs to their new homes.
+# 301s from older versions of the site to their current homes.
 # Netlify matches with or without a trailing slash. First match wins.
 # ---------------------------------------------------------------------------
 [[redirects]]
   from = "/strategy"
-  to = "/fractional-transformation-officer"
+  to = "/health-systems"
   status = 301
 [[redirects]]
   from = "/implementation"
-  to = "/fractional-transformation-officer"
+  to = "/health-systems"
   status = 301
 [[redirects]]
   from = "/training"
-  to = "/rural-community-health#training"
+  to = "/associations#training"
   status = 301
 [[redirects]]
   from = "/ambient-ai-training"
-  to = "/rural-community-health#ambient-ai-adoption"
+  to = "/health-systems#adoption"
   status = 301
 [[redirects]]
   from = "/general-ai-training"
-  to = "/rural-community-health#training"
+  to = "/associations#training"
   status = 301
 [[redirects]]
   from = "/microsoft-ai-training"
-  to = "/rural-community-health#training"
+  to = "/associations#training"
   status = 301
 [[redirects]]
   from = "/courses"
-  to = "/rural-community-health#training"
+  to = "/associations#training"
+  status = 301
+# Pages of the Nov 2026 site retired on 2026-12-09, when the site became AI-led (content/scalestreet/BUSINESS_MODEL.md).
+[[redirects]]
+  from = "/fractional-transformation-officer"
+  to = "/health-systems"
+  status = 301
+[[redirects]]
+  from = "/model"
+  to = "/about"
   status = 301
 [[redirects]]
   from = "/who-we-serve"
