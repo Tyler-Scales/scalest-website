@@ -168,6 +168,7 @@
 <main id="main">
 
   <section class="h-hero ai-hero" aria-labelledby="hero-h">
+    <canvas class="h-field" id="field" aria-hidden="true"></canvas>
     <div class="wrap h-grid">
       <div>
         <p class="h-kicker"><span class="pulse" aria-hidden="true"></span>AI enablement for healthcare</p>
@@ -179,7 +180,10 @@
         </div>
       </div>
       <figure class="who">
-        <img src="/img/tyler-portrait@2x.jpg" alt="Tyler Wallace, Ph.D., Principal Consultant at Scale Street, standing beside a brick wall." width="860" height="1075">
+        <picture>
+          <source type="image/webp" srcset="/img/tyler-hero-stage.webp 480w, /img/tyler-hero-stage@2x.webp 780w" sizes="(max-width:980px) 90vw, 420px">
+          <img src="/img/tyler-hero-stage@2x.jpg" srcset="/img/tyler-hero-stage.jpg 480w, /img/tyler-hero-stage@2x.jpg 780w" sizes="(max-width:980px) 90vw, 420px" alt="Tyler Wallace, Ph.D., Principal Consultant at Scale Street, smiling on stage in front of a dark curtain lit blue." width="780" height="975">
+        </picture>
         <figcaption>
           <b>Tyler Wallace, Ph.D.</b>
           <p class="who-role">Principal Consultant. Certified to build AI and to teach it.</p>

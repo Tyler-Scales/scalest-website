@@ -125,6 +125,21 @@
         <li class="fa rv"><span class="k">Under the micro-purchase threshold</span><h3>Fixed price, no bid to run</h3><p>Monthly advisory and quick projects, each priced to fit under your micro-purchase threshold.</p><a class="more" href="/rhtp#micro">How it works <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></li>
         <li class="fa rv"><span class="k">Over it</span><h3>We respond to your RFP</h3><p>Larger initiatives and staffing go through your own procurement.</p><a class="more" href="/rhtp#rfp">Send us an RFP <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></li>
       </ul>
+      <link rel="stylesheet" href="/css/ask.css?v=1">
+      <div class="ask rv" id="ask" data-state="ready">
+        <div class="ask-top"><span class="ask-k">Ask AI to</span></div>
+        <div class="ask-body" aria-hidden="true">
+          <p class="ask-line"><span id="askText">summarize this week&rsquo;s RHTP updates</span><i class="caret"></i></p>
+        </div>
+        <div class="ask-pick">
+          <span class="ask-k">Try one</span>
+          <button class="pick done" type="button" aria-pressed="true" data-ask="summarize this week&rsquo;s RHTP updates" aria-label="Updates: ask AI to summarize this week&rsquo;s RHTP updates"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Updates</button>
+          <button class="pick" type="button" aria-pressed="false" data-ask="draft the monthly RHTP status report" aria-label="Status report: ask AI to draft the monthly RHTP status report"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Status report</button>
+          <button class="pick" type="button" aria-pressed="false" data-ask="write the RHTP briefing for the board" aria-label="Board briefing: ask AI to write the RHTP briefing for the board"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Board briefing</button>
+          <button class="pick" type="button" aria-pressed="false" data-ask="draft the RHTP budget narrative" aria-label="Budget: ask AI to draft the RHTP budget narrative"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Budget</button>
+          <button class="pick" type="button" aria-pressed="false" data-ask="lay out the RHTP project timeline" aria-label="Timeline: ask AI to lay out the RHTP project timeline"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Timeline</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -182,5 +197,6 @@
 </footer>
 <script src="/js/site.js?v=d225e71244" defer></script>
 <!-- /@footer -->
+<script src="/js/ask.js?v=1" defer></script>
 </body>
 </html>
