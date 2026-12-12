@@ -40,7 +40,7 @@ section:has(> .wrap > .plan3):not(:has(.focus)) .plan3 li{box-shadow:7px 7px 0 v
 @media (max-width:900px){.hero-pic{justify-self:start;transform:none;width:min(100%,300px)}}
 
 /* Home: the Ask AI box. */
-.ask-home{padding-block:clamp(2.4rem,5vw,4rem)}
+
 .ask-home .ask{margin-top:0}
 
 @media (prefers-reduced-motion:reduce){.plan3 li,.quotes blockquote,.hero-pic{transition:none}.plan3 li:hover,.quotes blockquote:hover{transform:none}}
