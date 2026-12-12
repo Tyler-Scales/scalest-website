@@ -1,0 +1,46 @@
+/* Colour and motion layer over site.css. Loaded on every page. */
+
+/* Cards: each one carries one of the three brand colours. */
+.focus .fa{--lv:var(--brand);overflow:hidden;padding-top:1.9rem}
+.focus .fa:nth-child(3n+2){--lv:var(--mint)}
+.focus .fa:nth-child(3n){--lv:var(--peach)}
+.focus .fa::after{content:"";position:absolute;inset:0 0 auto 0;height:9px;background:var(--lv)}
+.focus .fa:hover{box-shadow:7px 7px 0 var(--lv)}
+.focus .fa .k{align-self:flex-start;padding:.28rem .65rem;border-radius:99px;background:color-mix(in srgb,var(--lv) 26%,var(--bg));color:var(--ink);font-weight:700}
+.focus .fa .pf::before{background:var(--lv);border-radius:50%;width:9px;height:9px}
+
+/* The steps section becomes a full-width blue band. */
+section:has(> .wrap > .plan3):not(:has(.focus)){background:var(--brand);color:var(--on-brand)}
+section:has(> .wrap > .plan3):not(:has(.focus)) :is(h2,.eyebrow,.s-head p){color:var(--on-brand)}
+section:has(> .wrap > .plan3):not(:has(.focus)) .s-head{border-color:var(--on-brand)}
+section:has(> .wrap > .plan3):not(:has(.focus)) .s-head::before,section:has(> .wrap > .plan3):not(:has(.focus)) .s-head::after{background:var(--on-brand)}
+section:has(> .wrap > .plan3):not(:has(.focus)) .pd{color:var(--mint)}
+.plan3 li{color:var(--ink);border-color:var(--ink);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.plan3 li:hover{transform:translateY(-4px)}
+section:has(> .wrap > .plan3):not(:has(.focus)) .plan3 li{box-shadow:7px 7px 0 var(--ink)}
+.plan3 li:nth-child(2) .pn{background:var(--mint);color:var(--ink)}
+.plan3 li:nth-child(3) .pn{background:var(--peach);color:var(--ink)}
+
+/* Quotes: coloured marks. */
+.quotes blockquote:nth-child(3n+2)::before{color:var(--mint)}
+.quotes blockquote:nth-child(3n)::before{color:var(--peach)}
+.quotes blockquote{transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s}
+.quotes blockquote:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--brand)}
+
+/* Results: each case's head takes a tint. */
+.case{--lv:var(--brand)}
+.case:nth-of-type(3n+2){--lv:var(--mint)}
+.case:nth-of-type(3n){--lv:var(--peach)}
+.case-top{background:color-mix(in srgb,var(--lv) 16%,var(--bg))}
+
+/* A photo beside an inner page's headline. */
+.hero-pic{margin:0;justify-self:end;width:min(100%,340px);border:var(--rule) solid var(--ink);border-radius:var(--radius);overflow:hidden;background:var(--bg);box-shadow:var(--hard);transform:rotate(1.6deg);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.hero-pic:hover{transform:rotate(0)}
+.hero-pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+@media (max-width:900px){.hero-pic{justify-self:start;transform:none;width:min(100%,300px)}}
+
+/* Home: the Ask AI box. */
+.ask-home{padding-block:clamp(2.4rem,5vw,4rem)}
+.ask-home .ask{margin-top:0}
+
+@media (prefers-reduced-motion:reduce){.plan3 li,.quotes blockquote,.hero-pic{transition:none}.plan3 li:hover,.quotes blockquote:hover{transform:none}}

@@ -53,11 +53,14 @@
   </div>
 </header>
 <!-- /@header -->
+<link rel="stylesheet" href="/css/lively.css?v=1">
 
 <main id="main">
 
   <section class="h-hero page" aria-labelledby="hero-h">
-    <div class="wrap">
+    <canvas class="h-field" id="field" aria-hidden="true"></canvas>
+    <div class="wrap h-grid">
+      <div>
       <p class="h-kicker"><span class="pulse" aria-hidden="true"></span>For rural hospitals, FQHCs, and networks</p>
       <h1 class="h-title page" id="hero-h">AI for small teams<span class="pd">.</span></h1>
       <p class="h-lede">Rural hospitals and health centers face the same pressure to adopt AI as large systems, with fewer people to carry it. Rural and community health is Scale Street&rsquo;s specialty.</p>
@@ -65,6 +68,8 @@
         <a class="btn btn-primary" href="/contact">Start a conversation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         <a class="btn btn-ghost" href="#programs">See the programs</a>
       </div>
+      </div>
+      <figure class="hero-pic"><picture><source type="image/webp" srcset="/img/pic-tyler-working.webp"><img src="/img/pic-tyler-working.jpg" alt="Tyler Wallace at work, with a presentation on the screen behind him." width="680" height="850"></picture></figure>
     </div>
   </section>
 
@@ -198,6 +203,7 @@
 </footer>
 <script src="/js/site.js?v=d225e71244" defer></script>
 <!-- /@footer -->
+<script src="/js/lively.js?v=1" defer></script>
 <script src="/js/ask.js?v=1" defer></script>
 </body>
 </html>

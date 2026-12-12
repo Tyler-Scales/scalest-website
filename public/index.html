@@ -164,6 +164,7 @@
   </div>
 </header>
 <!-- /@header -->
+<link rel="stylesheet" href="/css/lively.css?v=1">
 
 <main id="main">
 
@@ -194,6 +195,26 @@
           </ul>
         </figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="ask-home" aria-label="What AI can do for your team">
+    <div class="wrap">
+      <link rel="stylesheet" href="/css/ask.css?v=1">
+      <div class="ask rv" id="ask" data-state="ready">
+        <div class="ask-top"><span class="ask-k">Ask AI to</span></div>
+        <div class="ask-body" aria-hidden="true">
+          <p class="ask-line"><span id="askText">summarize this policy for our staff</span><i class="caret"></i></p>
+        </div>
+        <div class="ask-pick">
+          <span class="ask-k">Try one</span>
+          <button class="pick done" type="button" aria-pressed="true" data-ask="summarize this policy for our staff" aria-label="Policy: ask AI to summarize this policy for our staff"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Policy</button>
+          <button class="pick" type="button" aria-pressed="false" data-ask="draft the board&rsquo;s AI update" aria-label="Board update: ask AI to draft the board&rsquo;s AI update"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Board update</button>
+          <button class="pick" type="button" aria-pressed="false" data-ask="turn meeting notes into action items" aria-label="Meeting notes: ask AI to turn meeting notes into action items"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Meeting notes</button>
+          <button class="pick" type="button" aria-pressed="false" data-ask="write the training plan for nurses" aria-label="Training plan: ask AI to write the training plan for nurses"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Training plan</button>
+          <button class="pick" type="button" aria-pressed="false" data-ask="build the project status report" aria-label="Status report: ask AI to build the project status report"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4.6 8.4 7 10.7l4.5-5.2"/></svg>Status report</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -359,5 +380,7 @@
 </footer>
 <script src="/js/site.js?v=d225e71244" defer></script>
 <!-- /@footer -->
+<script src="/js/lively.js?v=1" defer></script>
+<script src="/js/ask.js?v=1" defer></script>
 </body>
 </html>

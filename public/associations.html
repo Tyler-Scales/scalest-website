@@ -53,11 +53,14 @@
   </div>
 </header>
 <!-- /@header -->
+<link rel="stylesheet" href="/css/lively.css?v=1">
 
 <main id="main">
 
   <section class="h-hero page" aria-labelledby="hero-h">
-    <div class="wrap">
+    <canvas class="h-field" id="field" aria-hidden="true"></canvas>
+    <div class="wrap h-grid">
+      <div>
       <p class="h-kicker"><span class="pulse" aria-hidden="true"></span>For associations, state programs, and partners</p>
       <h1 class="h-title page" id="hero-h">AI training your members will use<span class="pd">.</span></h1>
       <p class="h-lede">State hospital associations, primary care associations, rural health associations, state offices of rural health, and rural hospital collaboratives bring in Scale Street to train many organizations at once.</p>
@@ -65,6 +68,8 @@
         <a class="btn btn-primary" href="/contact">Start a conversation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         <a class="btn btn-ghost" href="#training">See the programs</a>
       </div>
+      </div>
+      <figure class="hero-pic"><picture><source type="image/webp" srcset="/img/pic-tyler-strip-podium.webp"><img src="/img/pic-tyler-strip-podium.jpg" alt="Tyler Wallace speaking at a podium, gesturing to the audience." width="680" height="850"></picture></figure>
     </div>
   </section>
 
@@ -179,5 +184,6 @@
 </footer>
 <script src="/js/site.js?v=d225e71244" defer></script>
 <!-- /@footer -->
+<script src="/js/lively.js?v=1" defer></script>
 </body>
 </html>
