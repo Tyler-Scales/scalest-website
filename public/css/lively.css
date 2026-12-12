@@ -42,5 +42,8 @@ section:has(> .wrap > .plan3):not(:has(.focus)) .plan3 li{box-shadow:7px 7px 0 v
 /* Home: the Ask AI box. */
 
 .ask-home .ask{margin-top:0}
+.ask-home .s-head{display:block}
+#ask-h{max-width:none}
+@media (min-width:900px){#ask-h{white-space:nowrap}}
 
 @media (prefers-reduced-motion:reduce){.plan3 li,.quotes blockquote,.hero-pic{transition:none}.plan3 li:hover,.quotes blockquote:hover{transform:none}}
