@@ -34,10 +34,9 @@ section:has(> .wrap > .plan3):not(:has(.focus)) .plan3 li{box-shadow:7px 7px 0 v
 .case-top{background:color-mix(in srgb,var(--lv) 16%,var(--bg))}
 
 /* A photo beside an inner page's headline. */
-.hero-pic{margin:0;justify-self:end;width:min(100%,340px);border:var(--rule) solid var(--ink);border-radius:var(--radius);overflow:hidden;background:var(--bg);box-shadow:var(--hard);transform:rotate(1.6deg);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-.hero-pic:hover{transform:rotate(0)}
+.hero-pic{margin:0;justify-self:end;width:min(100%,340px);border:var(--rule) solid var(--ink);border-radius:var(--radius);overflow:hidden;background:var(--bg);box-shadow:var(--hard)}
 .hero-pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-@media (max-width:900px){.hero-pic{justify-self:start;transform:none;width:min(100%,300px)}}
+@media (max-width:900px){.hero-pic{justify-self:start;width:min(100%,300px)}}
 
 /* Home: the Ask AI box. */
 

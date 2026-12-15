@@ -12,11 +12,11 @@
 # ---------------------------------------------------------------------------
 [[redirects]]
   from = "/strategy"
-  to = "/health-systems"
+  to = "/hospitals"
   status = 301
 [[redirects]]
   from = "/implementation"
-  to = "/health-systems"
+  to = "/hospitals"
   status = 301
 [[redirects]]
   from = "/training"
@@ -24,7 +24,7 @@
   status = 301
 [[redirects]]
   from = "/ambient-ai-training"
-  to = "/health-systems#adoption"
+  to = "/hospitals#adoption"
   status = 301
 [[redirects]]
   from = "/general-ai-training"
@@ -38,10 +38,24 @@
   from = "/courses"
   to = "/associations#training"
   status = 301
+# Pages retired on 2026-12-14, when the site became Hospitals, FQHCs, Associations, RHTP, About.
+[[redirects]]
+  from = "/health-systems"
+  to = "/hospitals"
+  status = 301
+[[redirects]]
+  from = "/rural-community-health"
+  to = "/hospitals"
+  status = 301
+# Results moved onto each audience page (2026-12-14).
+[[redirects]]
+  from = "/results"
+  to = "/hospitals#results"
+  status = 301
 # Pages of the Nov 2026 site retired on 2026-12-09, when the site became AI-led (content/scalestreet/BUSINESS_MODEL.md).
 [[redirects]]
   from = "/fractional-transformation-officer"
-  to = "/health-systems"
+  to = "/hospitals"
   status = 301
 [[redirects]]
   from = "/model"
